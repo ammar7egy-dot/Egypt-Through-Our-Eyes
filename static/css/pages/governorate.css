@@ -1,0 +1,395 @@
+
+/* Governorate Page */
+
+.governorate-back {
+    display: inline-flex;
+    margin-bottom: 24px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.governorate-back:hover {
+    color: var(--gold-hover);
+}
+
+/* Hero */
+
+.governorate-hero {
+    padding: 55px 45px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+}
+
+.governorate-hero-kicker,
+.detail-kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Governorate title and logo */
+
+.governorate-title-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.governorate-logo {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    padding: 7px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface-light);
+}
+
+.governorate-title-row h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.governorate-hero > p {
+    max-width: 750px;
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 2;
+}
+
+.governorate-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.governorate-hero-meta span {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-light);
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* Information Sections */
+
+.governorate-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.governorate-detail-section {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.governorate-detail-section h2 {
+    margin: 0 0 15px;
+    color: var(--text);
+    font-size: 21px;
+}
+
+.governorate-detail-section p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+.governorate-list {
+    display: grid;
+    gap: 12px;
+    padding-right: 20px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* Gallery */
+
+.governorate-gallery {
+    margin-top: 40px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.gallery-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.gallery-heading h2 {
+    margin: 8px 0 12px;
+    color: var(--text);
+    font-size: 27px;
+}
+
+.gallery-heading p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.gallery-open-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: inherit;
+}
+
+.gallery-image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.gallery-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.48);
+    color: white;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.gallery-card:hover .gallery-image-overlay,
+.gallery-open-button:focus-visible .gallery-image-overlay {
+    opacity: 1;
+}
+
+.gallery-card-info {
+    padding: 17px;
+}
+
+.gallery-card-info h3 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.gallery-card-info p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Landmark Details Modal */
+
+.landmark-modal[hidden] {
+    display: none;
+}
+
+.landmark-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.landmark-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+.landmark-modal-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(900px, 100%);
+    max-height: 85vh;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+.landmark-modal-content > img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    max-height: 550px;
+    object-fit: cover;
+}
+
+.landmark-modal-info {
+    padding: 35px;
+}
+
+.landmark-modal-info h2 {
+    margin: 5px 0 18px;
+    color: var(--text);
+    font-size: 26px;
+    line-height: 1.6;
+}
+
+.landmark-modal-info p {
+    color: var(--text-secondary);
+    line-height: 2;
+    font-size: 15px;
+}
+
+.landmark-modal-info a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: #101010;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.landmark-modal-info a:hover {
+    background: var(--gold-hover);
+}
+
+.landmark-modal-close {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .governorate-content {
+        grid-template-columns: 1fr;
+    }
+
+    .governorate-hero {
+        padding: 35px 25px;
+    }
+
+    .landmark-modal-content {
+        grid-template-columns: 1fr;
+    }
+
+    .landmark-modal-content > img {
+        height: 250px;
+        min-height: 0;
+    }
+
+    .landmark-modal-info {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 550px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .governorate-gallery {
+        padding: 18px;
+    }
+
+    .gallery-image-link {
+        height: 230px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 23px;
+    }
+
+    .landmark-modal {
+        padding: 12px;
+    }
+
+    .landmark-modal-content {
+        max-height: 92vh;
+    }
+
+    .governorate-title-row {
+        gap: 14px;
+    }
+
+    .governorate-logo {
+        width: 68px;
+        height: 68px;
+        padding: 5px;
+    }
+
+    .governorate-title-row h1 {
+        font-size: clamp(26px, 7vw, 36px);
+    }
+}

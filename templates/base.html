@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}مصر في عيوننا{% endblock %}</title>
+
+    <!-- تطبيق الوضع المحفوظ قبل تحميل CSS -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("egypt-theme");
+
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.dataset.theme = savedTheme;
+                }
+            } catch (error) {
+                console.warn("Could not load saved theme.");
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+
+    {% block page_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout" id="appLayout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">𓂀</div>
+            <div class="brand-text">
+                <strong>مصر في عيوننا</strong>
+                <span>حكاية وطن ومستقبل</span>
+            </div>
+        </div>
+
+        <div class="sidebar-heading">القائمة الرئيسية</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('home') }}"
+               class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                <span>⌂</span><span>الرئيسية</span>
+            </a>
+
+            <a href="{{ url_for('explore') }}"
+               class="nav-link {% if active_page == 'explore' %}active{% endif %}">
+                <span>⌖</span><span>اكتشف مصر</span>
+            </a>
+
+            <a href="/history"
+               class="nav-link {% if active_page == 'history' %}active{% endif %}">
+                <span>𓆣</span><span>تاريخنا وحضارتنا</span>
+            </a>
+
+            <a href="/heroes"
+               class="nav-link {% if active_page == 'heroes' %}active{% endif %}">
+                <span>♔</span><span>عظماء مصر</span>
+            </a>
+
+            <a href="/modern-egypt"
+               class="nav-link {% if active_page == 'modern' %}active{% endif %}">
+                <span>🏛</span><span>مصر الحديثة</span>
+            </a>
+
+            <a href="/culture"
+               class="nav-link {% if active_page == 'culture' %}active{% endif %}">
+                <span>✧</span><span>ثقافتنا وهويتنا</span>
+            </a>
+
+            <a href="/future"
+               class="nav-link {% if active_page == 'future' %}active{% endif %}">
+                <span>◎</span><span>مستقبل مصر</span>
+            </a>
+
+            <a href="/quiz"
+               class="nav-link {% if active_page == 'quiz' %}active{% endif %}">
+                <span>✎</span><span>اختبر معلوماتك</span>
+            </a>
+
+            <a href="/contribute"
+               class="nav-link {% if active_page == 'contribute' %}active{% endif %}">
+                <span>✚</span><span>شارك بإبداعك</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>🇪🇬</span>
+            <p>مصر حكاية لا تنتهي</p>
+        </div>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <button class="icon-button" id="sidebarToggle" aria-label="القائمة">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <span>أبدع لوطنك</span>
+            </div>
+
+            <button class="icon-button" id="themeToggle" aria-label="تغيير المظهر">
+                ☼
+            </button>
+        </header>
+
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+
+        <footer class="site-footer">
+            <p>مصر في عيوننا © 2026</p>
+            <span>مصر حكاية حضارة... ومستقبل نصنعه معًا.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+
+{% block page_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ governorate.name }} | مصر في عيوننا
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/governorate.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/governorates_maps.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('explore') }}" class="governorate-back">
+    ← العودة إلى اكتشف مصر
+</a>
+
+<section class="governorate-hero">
+
+    <span class="governorate-hero-kicker">محافظة مصرية</span>
+
+    <div class="governorate-title-row">
+        <img
+            src="{{ url_for('static', filename='images/governorates_logos/png.' ~ governorate.id ~ '.jpg') }}"
+            alt="شعار محافظة {{ governorate.name }}"
+            class="governorate-logo"
+            loading="eager"
+        >
+
+        <h1>{{ governorate.name }}</h1>
+    </div>
+
+    <p>{{ details.intro }}</p>
+
+    <div class="governorate-hero-meta">
+        <span>العاصمة: {{ governorate.capital }}</span>
+        <span>الإقليم: {{ governorate.region }}</span>
+    </div>
+
+</section>
+
+<section class="governorate-content">
+
+    <article class="governorate-detail-section">
+        <span class="detail-kicker">الموقع الجغرافي</span>
+        <h2>أين تقع {{ governorate.name }}؟</h2>
+        <p>{{ details.location }}</p>
+    </article>
+
+    <article class="governorate-detail-section">
+        <span class="detail-kicker">حكاية من الماضي</span>
+        <h2>تاريخ المحافظة</h2>
+        <p>{{ details.history }}</p>
+    </article>
+
+    {% if details.landmarks %}
+    <article class="governorate-detail-section">
+        <span class="detail-kicker">اكتشف المكان</span>
+        <h2>أشهر المعالم</h2>
+        <ul class="governorate-list">
+            {% for landmark in details.landmarks %}
+            <li>{{ landmark }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    {% endif %}
+
+    {% if details.famous_for %}
+    <article class="governorate-detail-section">
+        <span class="detail-kicker">ما يميزها</span>
+        <h2>بماذا تشتهر {{ governorate.name }}؟</h2>
+        <ul class="governorate-list">
+            {% for item in details.famous_for %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    {% endif %}
+
+</section>
+
+{% if details.map %}
+<section class="governorate-map-section">
+
+    <div class="governorate-map-header">
+        <div class="governorate-map-heading">
+            <div>
+                <span class="detail-kicker">استكشف جغرافيًا</span>
+                <h2>خريطة {{ governorate.name }} التفاعلية</h2>
+                <p>
+                    اكتشف مواقع أشهر المعالم، واضغط على العلامات
+                    لمعرفة المزيد عنها.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="resetMapView"
+                class="map-reset-button"
+                title="إعادة توسيط الخريطة"
+                aria-label="إعادة توسيط الخريطة إلى العرض الأصلي"
+            >
+                <span aria-hidden="true">⌖</span>
+                إعادة التوسيط
+            </button>
+        </div>
+    </div>
+
+    <div
+        id="governoratesMap"
+        class="governorates-map-container"
+        data-map='{{ details.map | tojson }}'
+        aria-label="خريطة تفاعلية لمحافظة {{ governorate.name }}"
+    ></div>
+
+    <div class="governorate-map-footer">
+        <span>الخريطة مقدمة من OpenStreetMap</span>
+        <span>يمكنك التكبير والتحريك لاستكشاف المحافظة.</span>
+    </div>
+
+</section>
+{% endif %}
+
+{% if details.gallery %}
+<section class="governorate-gallery">
+
+    <div class="gallery-heading">
+        <span class="detail-kicker">جولة بالصور</span>
+        <h2>معالم من {{ governorate.name }}</h2>
+        <p>اضغط على أي صورة لاكتشاف قصة المعلم ومعلوماته.</p>
+    </div>
+
+    <div class="gallery-grid">
+        {% for photo in details.gallery %}
+        <article class="gallery-card">
+
+            <button
+                type="button"
+                class="gallery-open-button"
+                data-title="{{ photo.title }}"
+                data-description="{{ photo.description }}"
+                data-details="{{ photo.details }}"
+                data-image="{{ url_for('static', filename='images/landmarks/' ~ photo.image) }}"
+                data-wikipedia="{{ photo.wikipedia }}"
+                aria-label="اعرف المزيد عن {{ photo.title }}"
+            >
+                <span class="gallery-image-link">
+                    <img
+                        src="{{ url_for('static', filename='images/landmarks/' ~ photo.image) }}"
+                        alt="{{ photo.title }}"
+                        loading="lazy"
+                    >
+                    <span class="gallery-image-overlay">
+                        اعرف المزيد
+                    </span>
+                </span>
+            </button>
+
+            <div class="gallery-card-info">
+                <h3>{{ photo.title }}</h3>
+                <p>{{ photo.description }}</p>
+            </div>
+
+        </article>
+        {% endfor %}
+    </div>
+
+</section>
+{% endif %}
+
+<div class="landmark-modal" id="landmarkModal" hidden>
+
+    <div class="landmark-modal-backdrop" data-close-modal></div>
+
+    <section
+        class="landmark-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="landmarkModalTitle"
+    >
+        <button
+            type="button"
+            class="landmark-modal-close"
+            id="landmarkModalClose"
+            aria-label="إغلاق"
+        >×</button>
+
+        <img id="landmarkModalImage" src="" alt="">
+
+        <div class="landmark-modal-info">
+            <span class="detail-kicker">اكتشف تاريخ مصر</span>
+            <h2 id="landmarkModalTitle"></h2>
+            <p id="landmarkModalDescription"></p>
+            <p id="landmarkModalDetails"></p>
+
+            <a
+                id="landmarkWikipedia"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+            >
+                اقرأ المزيد ↗
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/pages/governorates_maps.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/governorate.js') }}"></script>
+
+{% endblock %}

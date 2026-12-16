@@ -1,0 +1,142 @@
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+    border: 1px solid #33435d;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #101c33, #1a3150);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid #d7b15e66;
+    border-radius: 30px;
+    color: #e5c77e;
+    font-size: 12px;
+}
+
+.hero-content h1 {
+    margin: 23px 0 12px;
+    font-size: clamp(38px, 6vw, 65px);
+    color: #ffffff !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-content h1 span {
+    color: #e0b95e !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-content h2 {
+    margin-bottom: 16px;
+    color: #e0b95e;
+    font-size: 20px;
+}
+
+.hero-content p {
+    max-width: 550px;
+    color: #c3cede;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-decoration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.8;
+}
+
+.sun {
+    position: absolute;
+    left: 15%;
+    top: 17%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #d7b15e;
+    opacity: 0.2;
+    filter: blur(3px);
+}
+
+.pyramid {
+    position: absolute;
+    bottom: -50px;
+    left: 12%;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 220px solid #d7b15e;
+    opacity: 0.13;
+}
+
+.pyramid-two {
+    left: 30%;
+    border-left-width: 75px;
+    border-right-width: 75px;
+    border-bottom-width: 145px;
+    opacity: 0.1;
+}
+
+.welcome-section,
+.sections-section {
+    margin-top: 45px;
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 1100px) {
+    .sections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        min-height: 420px;
+        padding: 25px;
+    }
+
+    .hero-decoration {
+        opacity: 0.3;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+}

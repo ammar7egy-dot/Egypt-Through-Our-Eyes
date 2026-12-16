@@ -1,0 +1,193 @@
+
+{% extends "base.html" %}
+
+{% block title %}اكتشف مصر | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/explore.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="explore-hero">
+    <div class="explore-hero-content">
+        <span class="explore-badge">رحلة داخل أرض الحضارة</span>
+        <h1>اكتشف <span>مصر</span></h1>
+        <p>
+            من شواطئ البحر المتوسط إلى سحر النوبة،
+            ومن قلب القاهرة إلى أعماق الصحراء،
+            اكتشف تنوع مصر وجمالها وتاريخها.
+        </p>
+        <a href="#governorates" class="primary-button">
+            اكتشف المحافظات
+        </a>
+    </div>
+
+    <div class="explore-hero-decoration">
+        <span class="explore-eye">𓂀</span>
+        <span class="explore-hero-star">✦</span>
+    </div>
+</section>
+
+<section class="explore-intro">
+    <div class="section-heading">
+        <span class="section-kicker">مصر بالأرقام</span>
+        <h2>وطن غني بالتنوع</h2>
+        <p>تعرف على بعض الحقائق التي تميز أرض الكنانة.</p>
+    </div>
+
+    <div class="explore-stats">
+        <article class="explore-stat-card">
+            <span class="stat-icon">⌖</span>
+            <strong>27</strong>
+            <span>محافظة مصرية</span>
+        </article>
+
+        <article class="explore-stat-card">
+            <span class="stat-icon">☀</span>
+            <strong>4</strong>
+            <span>فصول من الجمال</span>
+        </article>
+
+        <article class="explore-stat-card">
+            <span class="stat-icon">🌊</span>
+            <strong>2</strong>
+            <span>بحران يحيطان بمصر</span>
+        </article>
+    </div>
+</section>
+
+<section class="explore-categories">
+    <div class="section-heading">
+        <span class="section-kicker">اكتشف بنفسك</span>
+        <h2>ماذا تريد أن تكتشف؟</h2>
+        <p>اختر مجالًا وابدأ التعرف على مصر من زاوية جديدة.</p>
+    </div>
+
+    <div class="explore-grid">
+        <a href="#governorates" class="explore-card governorates-card">
+            <div class="explore-card-icon">⌖</div>
+            <h3>محافظات مصر</h3>
+            <p>تعرف على المحافظات المصرية السبع والعشرين ومميزات كل محافظة.</p>
+            <span class="coming-soon">اكتشف الآن ←</span>
+        </a>
+
+        <article class="explore-card regions-card">
+            <div class="explore-card-icon">▦</div>
+            <h3>أقاليم مصر</h3>
+            <p>اكتشف أقاليم مصر المختلفة وطبيعة كل منطقة.</p>
+            <span class="coming-soon">قريبًا</span>
+        </article>
+
+        <article class="explore-card landmarks-card">
+            <div class="explore-card-icon">🏛</div>
+            <h3>المعالم السياحية</h3>
+            <p>تعرف على أشهر المعالم التاريخية والسياحية في مصر.</p>
+            <span class="coming-soon">قريبًا</span>
+        </article>
+
+        <article class="explore-card nature-card">
+            <div class="explore-card-icon">🌴</div>
+            <h3>الطبيعة المصرية</h3>
+            <p>استكشف الصحاري والواحات والبحار والمحميات الطبيعية.</p>
+            <span class="coming-soon">قريبًا</span>
+        </article>
+    </div>
+</section>
+
+<section class="governorates-section" id="governorates">
+
+    <div class="section-heading">
+        <span class="section-kicker">محافظات المحروسة</span>
+        <h2>اكتشف محافظات مصر الـ27</h2>
+        <p>
+            لكل محافظة حكاية وطبيعة خاصة.
+            تعرف على عواصم المحافظات وأقاليمها.
+        </p>
+    </div>
+
+    <div class="governorates-count">
+        <span>المحافظات المعروضة</span>
+        <strong id="governoratesCount">{{ governorates|length }}</strong>
+    </div>
+
+    <div class="governorates-filters">
+
+        <input
+            type="search"
+            id="governorateSearch"
+            placeholder="ابحث عن محافظة أو عاصمة..."
+            aria-label="البحث عن محافظة"
+        >
+
+        <select id="regionFilter" aria-label="التصفية حسب الإقليم">
+            <option value="">جميع الأقاليم</option>
+            <option value="القاهرة الكبرى">القاهرة الكبرى</option>
+            <option value="الدلتا والساحل الشمالي">الدلتا والساحل الشمالي</option>
+            <option value="الدلتا">الدلتا</option>
+            <option value="إقليم القناة">إقليم القناة</option>
+            <option value="سيناء">سيناء</option>
+            <option value="شمال الصعيد">شمال الصعيد</option>
+            <option value="وسط الصعيد">وسط الصعيد</option>
+            <option value="جنوب الصعيد">جنوب الصعيد</option>
+            <option value="المحافظات الحدودية">المحافظات الحدودية</option>
+        </select>
+
+        <button type="button" id="resetGovernorateFilters">
+            إعادة ضبط
+        </button>
+
+    </div>
+
+    <p class="governorates-results" id="governoratesResults" aria-live="polite">
+        يتم عرض جميع المحافظات.
+    </p>
+
+    <div class="governorates-grid" id="governoratesGrid">
+
+        {% for governorate in governorates %}
+
+        <a
+            href="{{ url_for('governorate_detail', governorate_id=governorate.id) }}"
+            class="governorate-card"
+            data-name="{{ governorate.name }}"
+            data-capital="{{ governorate.capital }}"
+            data-region="{{ governorate.region }}"
+        >
+
+            <div class="governorate-number">
+                {{ "%02d"|format(governorate.id) }}
+            </div>
+
+            <div class="governorate-info">
+                <h3>{{ governorate.name }}</h3>
+
+                <p>
+                    <span>العاصمة:</span>
+                    {{ governorate.capital }}
+                </p>
+
+                <span class="governorate-region">
+                    {{ governorate.region }}
+                </span>
+            </div>
+
+            <div class="governorate-arrow">←</div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="governorates-empty" id="governoratesEmpty" hidden>
+        <span>⌕</span>
+        <h3>لم نعثر على نتائج</h3>
+        <p>جرّب البحث باسم آخر أو اختر إقليمًا مختلفًا.</p>
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/pages/explore.js') }}"></script>
+
+{% endblock %}

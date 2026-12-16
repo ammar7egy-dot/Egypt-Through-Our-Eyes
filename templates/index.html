@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+
+{% block title %}الرئيسية | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+        <span class="hero-badge">🇪🇬 منصة ثقافية وتعليمية</span>
+
+        <h1>
+            مصر في <span>عيوننا</span>
+        </h1>
+
+        <h2>حكاية حضارة... ومستقبل نصنعه معًا</h2>
+
+        <p>
+            رحلة لاكتشاف أرض التاريخ والحضارة،
+            والتعرف على عظماء مصر وإنجازاتها وثقافتها،
+            واستكشاف مستقبلها الواعد.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/explore" class="primary-button">
+                اكتشف مصر <span>←</span>
+            </a>
+
+            <a href="#sections" class="secondary-button">
+                استكشف المنصة
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="pyramid pyramid-one"></div>
+        <div class="pyramid pyramid-two"></div>
+        <div class="sun"></div>
+    </div>
+
+</section>
+
+<section class="welcome-section">
+
+    <div class="section-heading">
+        <span>رحلتنا تبدأ هنا</span>
+        <h2>مصر... أكثر من مجرد وطن</h2>
+        <p>
+            ثمانية أبواب تأخذك في رحلة بين الماضي والحاضر والمستقبل.
+        </p>
+    </div>
+
+    <div class="quick-stats">
+        <div class="stat-card">
+            <strong>27</strong>
+            <span>محافظة مصرية</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>7000+</strong>
+            <span>عام من الحضارة</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>8</strong>
+            <span>أقسام للاستكشاف</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="sections-section" id="sections">
+
+    <div class="section-heading">
+        <span>اكتشف محتوى المنصة</span>
+        <h2>أبواب مصر الثمانية</h2>
+        <p>اختر رحلتك وابدأ الاستكشاف.</p>
+    </div>
+
+    <div class="sections-grid">
+
+        <a href="/explore" class="section-card">
+            <span class="card-icon">🗺️</span>
+            <h3>اكتشف مصر</h3>
+            <p>محافظات مصر ومعالمها وجغرافيتها.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/history" class="section-card">
+            <span class="card-icon">🏺</span>
+            <h3>تاريخنا وحضارتنا</h3>
+            <p>رحلة عبر تاريخ مصر العريق.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/heroes" class="section-card">
+            <span class="card-icon">🏆</span>
+            <h3>عظماء مصر</h3>
+            <p>شخصيات صنعت تاريخ الوطن.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/modern-egypt" class="section-card">
+            <span class="card-icon">🏙️</span>
+            <h3>مصر الحديثة</h3>
+            <p>الإنجازات والمشروعات الوطنية.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/culture" class="section-card">
+            <span class="card-icon">🎨</span>
+            <h3>ثقافتنا وهويتنا</h3>
+            <p>الفنون والعادات والتراث المصري.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/future" class="section-card">
+            <span class="card-icon">🚀</span>
+            <h3>مستقبل مصر</h3>
+            <p>الأحلام والطموحات والابتكار.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/quiz" class="section-card">
+            <span class="card-icon">🧠</span>
+            <h3>اختبر معلوماتك</h3>
+            <p>اختبر معرفتك بمصر بطريقة ممتعة.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+        <a href="/contribute" class="section-card">
+            <span class="card-icon">✍️</span>
+            <h3>شارك بإبداعك</h3>
+            <p>أضف إبداعك وأفكارك إلى المنصة.</p>
+            <span class="card-arrow">←</span>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
