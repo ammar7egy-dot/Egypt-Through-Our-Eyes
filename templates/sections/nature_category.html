@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | الطبيعة المصرية{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/nature_category.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="nature-category-page">
+
+    <nav class="nature-breadcrumb" aria-label="مسار الصفحة">
+        <a href="{{ url_for('nature_home') }}">الطبيعة المصرية</a>
+        <span>←</span>
+        <span>{{ category.name }}</span>
+    </nav>
+
+    <header class="nature-category-hero">
+
+        <div class="nature-category-hero-content">
+            <span class="nature-category-eyebrow">
+                استكشف الطبيعة المصرية
+            </span>
+
+            <h1>{{ category.name }}</h1>
+
+            <p>{{ category.description }}</p>
+
+            <div class="nature-category-stats">
+                <div>
+                    <strong>{{ regions|length }}</strong>
+                    <span>مناطق جغرافية</span>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ regions|sum(attribute='places_count') }}
+                    </strong>
+                    <span>أماكن مدرجة</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nature-category-icon" aria-hidden="true">
+            {{ category.icon }}
+        </div>
+
+    </header>
+
+    <div class="nature-regions-heading">
+        <div>
+            <span>التقسيم الجغرافي</span>
+            <h2>اختر المنطقة</h2>
+            <p>
+                اختر إحدى المناطق الثلاث لاستكشاف
+                {{ category.name }} الموجودة بها.
+            </p>
+        </div>
+    </div>
+
+    <div class="nature-regions-grid">
+
+        {% for region in regions %}
+        <a
+            href="{{ url_for(
+                'nature_region',
+                category_slug=category.slug,
+                region_slug=region.slug
+            ) }}"
+            class="nature-region-card"
+        >
+
+            <div class="nature-region-card-top">
+                <span class="nature-region-number">
+                    {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <span class="nature-region-arrow">←</span>
+            </div>
+
+            <div class="nature-region-card-content">
+                <h3>{{ region.name }}</h3>
+
+                <p>
+                    استكشف {{ category.name }} في {{ region.name }}.
+                </p>
+            </div>
+
+            <div class="nature-region-card-footer">
+                <span>
+                    {{ region.places_count }} مكان
+                </span>
+
+                <span class="nature-region-link">
+                    استكشف المنطقة
+                </span>
+            </div>
+
+        </a>
+        {% endfor %}
+
+    </div>
+
+    <a href="{{ url_for('nature_home') }}" class="nature-back-link">
+        <span>→</span>
+        العودة إلى الطبيعة المصرية
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+
+{% extends "base.html" %}
+
+{% block title %}عدد سكان محافظات مصر{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/statistics.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="statistics-page">
+
+    <header class="statistics-hero">
+        <span class="statistics-eyebrow">مصر بالأرقام والحقائق</span>
+        <h1>عدد سكان محافظات مصر</h1>
+        <p>
+            تعرّف على التوزيع السكاني في محافظات جمهورية مصر العربية.
+        </p>
+    </header>
+
+    <section class="statistics-section">
+
+        <div class="statistics-heading">
+            <span class="statistics-icon">👥</span>
+
+            <div>
+                <h2>عدد السكان في المحافظات</h2>
+                <p id="sorting-description">
+                    27 محافظة مرتبة من الأكبر إلى الأصغر.
+                </p>
+            </div>
+        </div>
+
+        <div class="statistics-toolbar">
+            <label for="governorates-sort">الترتيب:</label>
+
+            <select id="governorates-sort">
+                <option value="id">حسب الـ ID</option>
+                <option value="desc" selected>من الأكبر إلى الأصغر</option>
+                <option value="asc">من الأصغر إلى الأكبر</option>
+            </select>
+        </div>
+
+        <div class="statistics-cards" id="governorates-cards">
+
+            {% for governorate in governorates %}
+            <article class="statistics-card"
+                     data-population="{{ governorate.population }}">
+
+                <h3>{{ governorate.name }}</h3>
+
+                <div class="statistics-card-value">
+                    <strong class="statistics-value">
+                        {{ "{:,.0f}".format(governorate.population) }}
+                    </strong>
+
+                    <span class="statistics-unit">نسمة</span>
+                </div>
+
+                <div class="statistics-card-footer">
+                    <small>بيانات {{ year }}</small>
+
+                    <a class="statistics-source"
+                       href="{{ source_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {{ source }}
+                    </a>
+                </div>
+
+            </article>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sortSelect = document.getElementById("governorates-sort");
+    const cardsContainer = document.getElementById("governorates-cards");
+    const description = document.getElementById("sorting-description");
+
+    const governorateIds = {
+        "القاهرة": 1,
+        "الجيزة": 2,
+        "القليوبية": 3,
+        "الإسكندرية": 4,
+        "البحيرة": 5,
+        "كفر الشيخ": 6,
+        "الغربية": 7,
+        "المنوفية": 8,
+        "الدقهلية": 9,
+        "دمياط": 10,
+        "الشرقية": 11,
+        "بورسعيد": 12,
+        "الإسماعيلية": 13,
+        "السويس": 14,
+        "شمال سيناء": 15,
+        "جنوب سيناء": 16,
+        "بني سويف": 17,
+        "الفيوم": 18,
+        "المنيا": 19,
+        "أسيوط": 20,
+        "سوهاج": 21,
+        "قنا": 22,
+        "الأقصر": 23,
+        "أسوان": 24,
+        "البحر الأحمر": 25,
+        "الوادي الجديد": 26,
+        "مطروح": 27
+    };
+
+    function sortGovernorates() {
+
+        const cards = Array.from(
+            cardsContainer.querySelectorAll(".statistics-card")
+        );
+
+        const mode = sortSelect.value;
+
+        cards.sort((a, b) => {
+
+            const nameA = a.querySelector("h3").textContent.trim();
+            const nameB = b.querySelector("h3").textContent.trim();
+
+            const valueA = Number(a.dataset.population);
+            const valueB = Number(b.dataset.population);
+
+            if (mode === "id") {
+                return governorateIds[nameA] - governorateIds[nameB];
+            }
+
+            if (mode === "asc") {
+                return valueA - valueB;
+            }
+
+            return valueB - valueA;
+        });
+
+        cards.forEach(card => cardsContainer.appendChild(card));
+
+        const descriptions = {
+            id: "27 محافظة مرتبة حسب الـ ID.",
+            desc: "27 محافظة مرتبة من الأكبر إلى الأصغر.",
+            asc: "27 محافظة مرتبة من الأصغر إلى الأكبر."
+        };
+
+        description.textContent = descriptions[mode];
+    }
+
+    sortSelect.addEventListener("change", sortGovernorates);
+    sortGovernorates();
+
+});
+</script>
+
+{% endblock %}

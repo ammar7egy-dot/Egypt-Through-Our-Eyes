@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}عن التطبيق | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/about.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <div class="about-hero-content">
+        <span class="about-badge">أبدع لوطنك</span>
+
+        <h1>مصر <span>في عيوننا</span></h1>
+
+        <p>
+            رحلة لاكتشاف وطن عظيم، يحمل بين أرضه تاريخًا
+            عريقًا وحضارة ممتدة وطموحًا نحو مستقبل أفضل.
+        </p>
+
+        <a href="{{ url_for('explore') }}" class="about-button">
+            ابدأ رحلتك في مصر ←
+        </a>
+    </div>
+
+    <div class="about-symbol">𓂀</div>
+</section>
+
+<section class="about-section">
+    <div class="about-heading">
+        <span>حكاية المشروع</span>
+        <h2>ما هي مصر في عيوننا؟</h2>
+    </div>
+
+    <div class="about-story">
+        <div class="about-story-icon">🇪🇬</div>
+
+        <div>
+            <p>
+                «مصر في عيوننا» مشروع رقمي يهدف إلى تقديم
+                صورة شاملة وجذابة عن مصر، والتعريف بمحافظاتها
+                وتاريخها ومعالمها وتنوعها الجغرافي والثقافي.
+            </p>
+
+            <p>
+                يجمع المشروع المعلومات في تجربة تفاعلية
+                تساعد الزائر على التعرف على وطنه واكتشاف
+                جوانب جديدة من جماله وثرائه.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-heading">
+        <span>ما الذي نسعى إليه؟</span>
+        <h2>أهدافنا ورؤيتنا</h2>
+        <p>نسعى إلى جعل المعرفة عن مصر أكثر سهولة ومتعة.</p>
+    </div>
+
+    <div class="about-cards">
+
+        <article class="about-card">
+            <span>⌖</span>
+            <h3>اكتشاف مصر</h3>
+            <p>
+                التعريف بالمحافظات المصرية ومواقعها
+                وعواصمها وخصائصها.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <span>𓆣</span>
+            <h3>الاعتزاز بالتاريخ</h3>
+            <p>
+                إبراز عظمة الحضارة المصرية وما تركته
+                من إرث تاريخي وثقافي.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <span>✧</span>
+            <h3>نشر المعرفة</h3>
+            <p>
+                تقديم المعلومات بطريقة منظمة
+                وسهلة تناسب مختلف الزوار.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <span>◎</span>
+            <h3>التطلع للمستقبل</h3>
+            <p>
+                بناء تجربة قابلة للتطوير وإضافة
+                المزيد من المحتوى والخدمات.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="about-section about-journey">
+    <div class="about-heading">
+        <span>رحلتك معنا</span>
+        <h2>ماذا يمكنك أن تكتشف؟</h2>
+    </div>
+
+    <div class="about-journey-list">
+        <div>
+            <strong>01</strong>
+            <span>
+                <b>محافظات مصر</b>
+                <small>تعرف على المحافظات السبع والعشرين.</small>
+            </span>
+        </div>
+
+        <div>
+            <strong>02</strong>
+            <span>
+                <b>المعلومات الجغرافية</b>
+                <small>اكتشف المواقع والأقاليم والعواصم.</small>
+            </span>
+        </div>
+
+        <div>
+            <strong>03</strong>
+            <span>
+                <b>المعالم والتاريخ</b>
+                <small>تعرف على حكايات الأماكن المصرية.</small>
+            </span>
+        </div>
+    </div>
+</section>
+
+<section class="about-closing">
+    <span>𓂀</span>
+    <h2>مصر ليست مجرد مكان...</h2>
+    <p>
+        إنها تاريخ نحمله، وهوية نفخر بها،
+        ومستقبل نشارك في صنعه.
+    </p>
+
+    <a href="{{ url_for('explore') }}">
+        اكتشف مصر الآن
+    </a>
+</section>
+
+{% endblock %}

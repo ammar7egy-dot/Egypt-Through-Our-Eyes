@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ attraction.name }} | مصر في عيوننا
+{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/pages/tourist_attraction_detail.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+
+<section class="attraction-detail-page">
+
+    <a
+        href="{{ url_for('tourist_attractions') }}"
+        class="attraction-back-link"
+    >
+        → العودة إلى جميع المعالم
+    </a>
+
+    <header class="attraction-detail-hero">
+
+        <div class="attraction-detail-image-wrapper">
+            <img
+               src="{{ url_for('static', filename='images/landmarks/' ~ attraction.image) }}"
+                alt="{{ attraction.name }}"
+                class="attraction-detail-image"
+            >
+        </div>
+
+        <div class="attraction-detail-heading">
+
+            <span class="attraction-detail-category">
+                {{ attraction.category }}
+            </span>
+
+            <h1>{{ attraction.name }}</h1>
+
+            <p class="attraction-detail-location">
+                <span>⌖</span>
+                {{ attraction.governorate }}
+            </p>
+
+            <p class="attraction-detail-intro">
+                {{ attraction.intro }}
+            </p>
+
+        </div>
+
+    </header>
+
+    <article class="attraction-description-section">
+
+        <div class="attraction-section-heading">
+            <span>𓂀</span>
+            <h2>نبذة عن المعلم</h2>
+        </div>
+
+        <p>{{ attraction.description }}</p>
+
+    </article>
+
+    <section class="attraction-information-section">
+
+        <div class="attraction-section-heading">
+            <span>✧</span>
+            <h2>معلومات إضافية</h2>
+        </div>
+
+        <div class="attraction-information-card">
+            <span>الموقع</span>
+            <strong>{{ attraction.governorate }}</strong>
+        </div>
+
+        <div class="attraction-information-card">
+            <span>التصنيف</span>
+            <strong>{{ attraction.category }}</strong>
+        </div>
+
+    </section>
+
+    <div class="attraction-external-link">
+
+        <h2>هل تريد معرفة المزيد؟</h2>
+
+        <p>
+            يمكنك زيارة مصدر المعلومات لمعرفة تفاصيل إضافية
+            عن هذا المعلم السياحي.
+        </p>
+
+        <a
+            href="{{ attraction.link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            اقرأ المزيد عن المعلم
+            <span>↗</span>
+        </a>
+
+    </div>
+
+    <a
+        href="{{ url_for('tourist_attractions') }}"
+        class="attraction-bottom-back"
+    >
+        العودة إلى قائمة المعالم
+    </a>
+
+</section>
+
+{% endblock %}

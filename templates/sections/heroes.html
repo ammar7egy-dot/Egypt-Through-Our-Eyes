@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}عظماء مصر{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/heroes.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="heroes-page">
+
+    <div class="heroes-hero">
+        <span class="heroes-eyebrow">شخصيات صنعت التاريخ</span>
+
+        <h1>عظماء مصر</h1>
+
+        <p>
+            تعرّف على شخصيات مصرية تركت بصمتها في مختلف المجالات،
+            وأسهمت في تشكيل تاريخ الوطن وحاضره.
+        </p>
+
+        <div class="heroes-total">
+            <strong>{{ heroes_total }}</strong>
+            <span>شخصية مصرية</span>
+        </div>
+    </div>
+
+    <div class="heroes-section-heading">
+        <div>
+            <span>اكتشف الشخصيات</span>
+            <h2>مجالات عظماء مصر</h2>
+        </div>
+    </div>
+
+    <div class="heroes-categories-grid">
+        {% for category in categories %}
+        <a href="{{ url_for('heroes_category', category_slug=category.slug) }}"
+           class="heroes-category-card">
+
+            <div class="heroes-category-icon">
+                {{ category.icon }}
+            </div>
+
+            <div class="heroes-category-content">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+
+                <span class="heroes-category-count">
+                    {{ heroes_total // (categories|length) }} شخصيات
+                </span>
+            </div>
+
+            <span class="heroes-category-arrow">←</span>
+
+        </a>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

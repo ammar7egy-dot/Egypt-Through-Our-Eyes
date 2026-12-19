@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}الطبيعة المصرية | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/nature.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="nature-page">
+
+    <header class="nature-hero">
+        <div class="nature-hero-content">
+            <span class="nature-eyebrow">جمال الطبيعة المصرية</span>
+
+            <h1>الطبيعة المصرية</h1>
+
+            <p>
+                اكتشف التنوع الطبيعي المذهل في مصر؛ من الصحاري الشاسعة
+                والواحات الخضراء إلى السواحل والجبال والمحميات الطبيعية.
+            </p>
+
+            <div class="nature-stats">
+                <div class="nature-stat">
+                    <strong>{{ categories|length }}</strong>
+                    <span>أقسام طبيعية</span>
+                </div>
+
+                <div class="nature-stat">
+                    <strong>3</strong>
+                    <span>مناطق جغرافية</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nature-hero-symbol" aria-hidden="true">𓇼</div>
+    </header>
+
+    <div class="nature-section-heading">
+        <div>
+            <span class="nature-eyebrow">رحلة في ربوع مصر</span>
+            <h2>اكتشف أقسام الطبيعة</h2>
+            <p>اختر أحد الأقسام الستة لتبدأ رحلتك الاستكشافية.</p>
+        </div>
+    </div>
+
+    <div class="nature-categories-grid">
+        {% for category in categories %}
+        <a
+            href="{{ url_for('nature_category', category_slug=category.slug) }}"
+            class="nature-category-card"
+        >
+            <div class="nature-card-top">
+                <span class="nature-card-icon">{{ category.icon }}</span>
+                <span class="nature-card-arrow">←</span>
+            </div>
+
+            <div class="nature-card-content">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+            </div>
+
+            <div class="nature-card-footer">
+                <span>3 مناطق جغرافية</span>
+                <span class="nature-card-link">اكتشف القسم</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <footer class="nature-note">
+        <span>استكشف وتعرّف</span>
+        <p>
+            تضم مصر تنوعًا طبيعيًا فريدًا يمتد عبر الصحراء الغربية
+            والشرقية وشبه جزيرة سيناء.
+        </p>
+    </footer>
+
+</section>
+
+{% endblock %}

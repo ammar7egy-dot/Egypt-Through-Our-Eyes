@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | عظماء مصر{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/heroes.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="heroes-category-page">
+
+    <header class="heroes-category-header">
+        <span class="category-line"></span>
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+    </header>
+
+    <div class="heroes-grid">
+        {% for hero in heroes %}
+        <a href="{{ url_for('hero_page', hero_slug=hero.slug) }}"
+           class="hero-card">
+
+            <div class="hero-card-media">
+                {% if hero.image %}
+                    <img
+                        src="{{ url_for('static', filename=hero.image) }}"
+                        alt="{{ hero.name }}"
+                        class="hero-card-image"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <div class="hero-no-image">
+                        <span>ليس له صورة مثبتة</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="hero-card-info">
+                <h2>{{ hero.name }}</h2>
+                <p>{{ hero.role }}</p>
+            </div>
+
+        </a>
+        {% else %}
+        <div class="heroes-empty">
+            <p>سيتم إضافة الشخصيات قريبًا.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

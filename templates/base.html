@@ -7,7 +7,6 @@
 
     <title>{% block title %}مصر في عيوننا{% endblock %}</title>
 
-    <!-- تطبيق الوضع المحفوظ قبل تحميل CSS -->
     <script>
         (function () {
             try {
@@ -67,19 +66,21 @@
                 <span>♔</span><span>عظماء مصر</span>
             </a>
 
-            <a href="/modern-egypt"
-               class="nav-link {% if active_page == 'modern' %}active{% endif %}">
-                <span>🏛</span><span>مصر الحديثة</span>
-            </a>
-
             <a href="/culture"
                class="nav-link {% if active_page == 'culture' %}active{% endif %}">
                 <span>✧</span><span>ثقافتنا وهويتنا</span>
             </a>
 
+           
+
             <a href="/future"
                class="nav-link {% if active_page == 'future' %}active{% endif %}">
                 <span>◎</span><span>مستقبل مصر</span>
+            </a>
+
+            <a href="/statistics"
+               class="nav-link {% if active_page == 'statistics' %}active{% endif %}">
+                <span>▥</span><span>إحصائيات مصر</span>
             </a>
 
             <a href="/quiz"
@@ -90,6 +91,11 @@
             <a href="/contribute"
                class="nav-link {% if active_page == 'contribute' %}active{% endif %}">
                 <span>✚</span><span>شارك بإبداعك</span>
+            </a>
+
+            <a href="{{ url_for('about') }}"
+               class="nav-link {% if active_page == 'about' %}active{% endif %}">
+                <span>ⓘ</span><span>عن التطبيق</span>
             </a>
 
         </nav>

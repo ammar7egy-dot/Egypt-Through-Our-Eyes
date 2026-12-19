@@ -65,6 +65,7 @@
     </div>
 
     <div class="explore-grid">
+
         <a href="#governorates" class="explore-card governorates-card">
             <div class="explore-card-icon">⌖</div>
             <h3>محافظات مصر</h3>
@@ -72,26 +73,32 @@
             <span class="coming-soon">اكتشف الآن ←</span>
         </a>
 
-        <article class="explore-card regions-card">
+        <a href="{{ url_for('regions') }}" class="explore-card regions-card">
             <div class="explore-card-icon">▦</div>
             <h3>أقاليم مصر</h3>
-            <p>اكتشف أقاليم مصر المختلفة وطبيعة كل منطقة.</p>
-            <span class="coming-soon">قريبًا</span>
-        </article>
+            <p>اكتشف أقاليم مصر التسعة ومحافظاتها ومدنها.</p>
+            <span class="coming-soon">اكتشف الآن ←</span>
+        </a>
 
-        <article class="explore-card landmarks-card">
+        <a
+            href="{{ url_for('tourist_attractions') }}"
+            class="explore-card landmarks-card"
+        >
             <div class="explore-card-icon">🏛</div>
             <h3>المعالم السياحية</h3>
             <p>تعرف على أشهر المعالم التاريخية والسياحية في مصر.</p>
-            <span class="coming-soon">قريبًا</span>
-        </article>
+            <span class="coming-soon">اكتشف الآن ←</span>
+        </a>
 
-        <article class="explore-card nature-card">
-            <div class="explore-card-icon">🌴</div>
-            <h3>الطبيعة المصرية</h3>
-            <p>استكشف الصحاري والواحات والبحار والمحميات الطبيعية.</p>
-            <span class="coming-soon">قريبًا</span>
-        </article>
+        
+        <a href="{{ url_for('nature_home') }}" class="explore-card nature-card">
+    <div class="explore-card-icon">🌴</div>
+    <h3>الطبيعة المصرية</h3>
+    <p>استكشف الصحاري والواحات والبحار والمحميات الطبيعية.</p>
+    <span class="coming-soon">اكتشف الآن ←</span>
+        </a>
+
+
     </div>
 </section>
 

@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}المعالم السياحية | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/tourist_attractions.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="attractions-page">
+
+    <div class="attractions-hero">
+        <span class="section-eyebrow">اكتشف روائع مصر</span>
+        <h1>المعالم السياحية في مصر</h1>
+        <p>
+            رحلة بين أعظم الشواهد التاريخية والطبيعية التي تحكي
+            عظمة مصر وتنوع حضارتها.
+        </p>
+
+        <div class="attractions-count">
+            <strong>{{ attractions|length }}</strong>
+            <span>معلمًا سياحيًا مميزًا</span>
+        </div>
+    </div>
+
+    <div class="attractions-grid">
+
+        {% for attraction in attractions %}
+
+        <article class="attraction-card">
+
+            <a
+                href="{{ url_for(
+                    'tourist_attraction_detail',
+                    attraction_id=attraction.id
+                ) }}"
+                class="attraction-image-link"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/landmarks/' ~ attraction.image) }}"
+                    alt="{{ attraction.name }}"
+                    class="attraction-image"
+                    loading="lazy"
+                >
+            </a>
+
+            <div class="attraction-card-content">
+
+                <span class="attraction-category">
+                    {{ attraction.category }}
+                </span>
+
+                <h2>{{ attraction.name }}</h2>
+
+                <p class="attraction-location">
+                    <span>⌖</span>
+                    {{ attraction.governorate }}
+                </p>
+
+                <p class="attraction-intro">
+                    {{ attraction.intro }}
+                </p>
+
+                <a
+                    href="{{ url_for(
+                        'tourist_attraction_detail',
+                        attraction_id=attraction.id
+                    ) }}"
+                    class="attraction-details-link"
+                >
+                    اكتشف المعلم
+                    <span>←</span>
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,286 @@
+
+{% extends "base.html" %}
+
+{% block title %}إحصائيات مصر{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/statistics.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="statistics-page">
+
+    <header class="statistics-hero">
+        <span class="statistics-eyebrow">مصر بالأرقام والحقائق</span>
+
+        <h1>إحصائيات مصر</h1>
+
+        <p>
+            تعرّف على مصر من خلال مجموعة من المعلومات
+            الجغرافية والسكانية والتاريخية والاقتصادية.
+        </p>
+
+        <div class="statistics-tools">
+            <button class="statistics-unit-button"
+                    id="unitToggle"
+                    type="button"
+                    aria-expanded="false">
+                ⚙ وحدات القياس
+            </button>
+
+            <div class="statistics-unit-panel" id="unitPanel" hidden>
+                <label for="areaUnit">وحدة المساحة</label>
+
+                <select id="areaUnit">
+                    <option value="km2">كيلومتر مربع (كم²)</option>
+                    <option value="mile2">ميل مربع</option>
+                    <option value="hectare">هكتار</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <nav class="statistics-nav">
+        {% for section in sections %}
+        <a href="#{{ section.id }}">{{ section.name }}</a>
+        {% endfor %}
+    </nav>
+
+    {% for section in sections %}
+    <section class="statistics-section" id="{{ section.id }}">
+
+        <div class="statistics-heading">
+            <span class="statistics-icon">{{ section.icon }}</span>
+
+            <div>
+                <h2>{{ section.name }}</h2>
+                <p>{{ section.description }}</p>
+            </div>
+        </div>
+
+        <div class="statistics-cards">
+
+            {% for metric in section.metrics %}
+
+            {% if metric.kind == "person" %}
+
+            <article class="statistics-card government-person-card">
+
+                <img
+                    src="{{ url_for('static', filename=metric.image) }}"
+                    alt="{{ metric.name }}"
+                    class="government-person-image"
+                    loading="lazy"
+                >
+
+                <h3>{{ metric.name }}</h3>
+
+                <p class="government-person-position">
+                    {{ metric.position }}
+                </p>
+
+            </article>
+
+            {% elif metric.kind == "expandable" %}
+
+            <details class="statistics-card statistics-expandable-card">
+
+                <summary class="statistics-expandable-summary">
+
+                    <h3>{{ metric.name }}</h3>
+
+                    <div class="statistics-card-value">
+                        <strong class="statistics-value">
+                            {{ metric.value }}
+                        </strong>
+
+                        <span class="statistics-unit">
+                            {{ metric.unit }}
+                        </span>
+                    </div>
+
+                    <span class="statistics-expand-icon">⌄</span>
+
+                </summary>
+
+                <div class="statistics-expandable-content">
+
+                    <p class="statistics-expandable-description">
+                        {{ metric.description }}
+                    </p>
+
+                    <div class="statistics-history-list">
+
+                        {% for item in metric.details %}
+                        <div class="statistics-history-item">
+
+                            <strong>{{ item.name }}</strong>
+
+                            <span>
+                                {% if item.ministry is defined %}
+                                    {{ item.ministry }}
+                                {% elif item.percentage is defined %}
+                                    {{ item.percentage }}
+                                {% elif item.count is defined %}
+                                    {{ item.count }}
+                                {% elif item.period is defined %}
+                                    {{ item.period }}
+                                {% elif item.abbreviation is defined %}
+                                    {{ item.abbreviation }}
+                                {% endif %}
+                            </span>
+
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                {% if metric.id != "ministers" %}
+                <div class="statistics-card-footer">
+                    <small>{{ metric.year }}</small>
+
+                    {% if metric.source_url %}
+                    <a class="statistics-source"
+                       href="{{ metric.source_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {{ metric.source }}
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </details>
+
+            {% elif metric.kind == "image" %}
+
+            <article class="statistics-card statistics-image-card">
+
+                <h3>{{ metric.name }}</h3>
+
+                <img
+                    src="{{ url_for('static', filename=metric.value) }}"
+                    alt="{{ metric.name }}"
+                    class="statistics-card-image"
+                    loading="lazy"
+                >
+
+            </article>
+
+            {% elif metric.kind == "audio" %}
+
+            <article class="statistics-card statistics-audio-card">
+
+                <h3>{{ metric.name }}</h3>
+
+                <audio controls preload="metadata">
+                    <source
+                        src="{{ url_for('static', filename=metric.value) }}"
+                        type="audio/ogg"
+                    >
+                    متصفحك لا يدعم تشغيل الصوت.
+                </audio>
+
+            </article>
+
+            {% else %}
+
+            <article class="statistics-card"
+                     data-kind="{{ metric.kind }}"
+                     data-base-value="{{ metric.value }}">
+
+                <h3>{{ metric.name }}</h3>
+
+                <div class="statistics-card-value">
+
+                    <strong class="statistics-value">
+                        {% if metric.value is number %}
+                            {{ "{:,.2f}".format(metric.value) if metric.kind == "area" else "{:,.0f}".format(metric.value) }}
+                        {% else %}
+                            {{ metric.value }}
+                        {% endif %}
+                    </strong>
+
+                    <span class="statistics-unit">
+                        {{ metric.unit }}
+                    </span>
+
+                </div>
+
+                <div class="statistics-card-footer">
+
+                    <small>
+                        {% if metric.year %}
+                            {{ metric.year }}
+                        {% else %}
+                            السنة غير محددة
+                        {% endif %}
+                    </small>
+
+                    {% if metric.source_url %}
+                    <a class="statistics-source"
+                       href="{{ metric.source_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {{ metric.source }}
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endif %}
+
+            {% if section.id == "areas" and metric.id == "uninhabited_area" %}
+            <a href="{{ url_for('statistics_governorates') }}"
+               class="statistics-governorates-link">
+
+                <span class="statistics-governorates-icon">🗺️</span>
+
+                <h3>مساحات المحافظات</h3>
+
+                <p>
+                    اكتشف المساحة الجغرافية لكل محافظة
+                    من محافظات مصر الـ27.
+                </p>
+
+                <span class="statistics-governorates-arrow">←</span>
+
+            </a>
+            {% endif %}
+
+            {% if section.id == "population" and metric.id == "total_population" %}
+            <a href="{{ url_for('statistics_governorates_population') }}"
+               class="statistics-governorates-link">
+
+                <span class="statistics-governorates-icon">👥</span>
+
+                <h3>سكان المحافظات</h3>
+
+                <p>
+                    تعرّف على عدد السكان في كل محافظة
+                    من محافظات مصر الـ27.
+                </p>
+
+                <span class="statistics-governorates-arrow">←</span>
+
+            </a>
+            {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+    {% endfor %}
+
+</main>
+{% endblock %}
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/pages/statistics.js') }}"></script>
+{% endblock %}

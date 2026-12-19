@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ region.name }} - {{ category.name }} | الطبيعة المصرية{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/nature_region.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="nature-region-page">
+
+    <nav class="nature-breadcrumb" aria-label="مسار الصفحة">
+        <a href="{{ url_for('nature_home') }}">الطبيعة المصرية</a>
+        <span>←</span>
+        <a href="{{ url_for('nature_category', category_slug=category.slug) }}">
+            {{ category.name }}
+        </a>
+        <span>←</span>
+        <span>{{ region.name }}</span>
+    </nav>
+
+    <header class="nature-region-hero">
+
+        <div class="nature-region-hero-content">
+            <span class="nature-region-eyebrow">
+                {{ category.name }} في مصر
+            </span>
+
+            <h1>{{ region.name }}</h1>
+
+            <p>
+                اكتشف {{ category.name }} الموجودة في {{ region.name }}،
+                وتعرّف على أبرز الأماكن الطبيعية التي تميز هذه المنطقة.
+            </p>
+
+            <div class="nature-region-stats">
+                <div>
+                    <strong>{{ places|length }}</strong>
+                    <span>أماكن مدرجة</span>
+                </div>
+
+                <div>
+                    <strong>{{ category.icon }}</strong>
+                    <span>{{ category.name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nature-region-symbol" aria-hidden="true">
+            {{ category.icon }}
+        </div>
+
+    </header>
+
+    <div class="nature-places-heading">
+        <div>
+            <span>اكتشف المنطقة</span>
+            <h2>أماكن {{ category.name }}</h2>
+            <p>
+                تعرّف على الأماكن الطبيعية الموجودة في {{ region.name }}.
+            </p>
+        </div>
+    </div>
+
+    {% if places %}
+
+    <div class="nature-places-grid">
+
+        {% for place in places %}
+        <article class="nature-place-card">
+
+            <a
+                href="{{ url_for(
+                    'nature_place',
+                    category_slug=category.slug,
+                    region_slug=region.slug,
+                    place_slug=place.slug
+                ) }}"
+                class="nature-place-open-button"
+                aria-label="اكتشف {{ place.name }}"
+            >
+
+                <div class="nature-place-image">
+
+                    {% if place.image %}
+                    <img
+                        src="{{ url_for('static', filename=place.image) }}"
+                        alt="{{ place.name }}"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <div class="nature-place-placeholder">
+                        <span>{{ category.icon }}</span>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="nature-place-content">
+
+                    <span class="nature-place-category">
+                        {{ category.name }}
+                    </span>
+
+                    <h3>{{ place.name }}</h3>
+
+                    {% if place.description %}
+                    <p>{{ place.description }}</p>
+                    {% else %}
+                    <p>
+                        اكتشف {{ place.name }} وتعرّف على طبيعتها
+                        ومميزاتها الجغرافية.
+                    </p>
+                    {% endif %}
+
+                    <span class="nature-place-more">
+                        اكتشف المزيد ←
+                    </span>
+
+                </div>
+
+            </a>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="nature-empty-state">
+        <span>🌿</span>
+        <h3>لا توجد أماكن مدرجة حاليًا</h3>
+        <p>سيتم إضافة الأماكن الخاصة بهذه المنطقة لاحقًا.</p>
+    </div>
+
+    {% endif %}
+
+    <a
+        href="{{ url_for('nature_category', category_slug=category.slug) }}"
+        class="nature-region-back"
+    >
+        <span>→</span>
+        العودة إلى {{ category.name }}
+    </a>
+
+</section>
+
+{% endblock %}

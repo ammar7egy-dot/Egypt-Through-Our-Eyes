@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ hero.name }} | عظماء مصر{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/heroes.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero-details-page">
+
+    <header class="hero-details-header">
+        <a href="{{ url_for('heroes_category', category_slug=category.slug) }}"
+           class="back-to-category">
+            ← العودة إلى {{ category.name }}
+        </a>
+    </header>
+
+    <div class="hero-details-content">
+
+        <div class="hero-details-image-container">
+            {% if hero.image %}
+                <img
+                    src="{{ url_for('static', filename=hero.image) }}"
+                    alt="{{ hero.name }}"
+                    class="hero-details-image"
+                >
+            {% else %}
+                <div class="hero-details-no-image">
+                    <span>ليس له صورة مثبتة</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="hero-details-title">
+            <h1>{{ hero.name }}</h1>
+            <p>{{ hero.role }}</p>
+        </div>
+
+        <div class="hero-info-card">
+
+            <div class="hero-info-row">
+                <span>المجال</span>
+                <span>{{ category.name }}</span>
+            </div>
+
+            <div class="hero-info-row">
+                <span>تاريخ الميلاد</span>
+                <span>{{ hero.birth_date or "غير معروف" }}</span>
+            </div>
+
+            <div class="hero-info-row">
+                <span>تاريخ الوفاة</span>
+                <span>{{ hero.death_date or "غير معروف" }}</span>
+            </div>
+
+            <div class="hero-info-row">
+                <span>مكان الميلاد</span>
+                <span>{{ hero.birth_place or "غير معروف" }}</span>
+            </div>
+
+        </div>
+
+        {% if hero.achievements %}
+        <div class="hero-achievements-card">
+            <h2>أبرز الإنجازات</h2>
+
+            <ul>
+                {% for achievement in hero.achievements %}
+                <li>{{ achievement }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('heroes_category', category_slug=category.slug) }}"
+       class="back-to-category">
+        العودة إلى شخصيات {{ category.name }}
+    </a>
+
+</section>
+{% endblock %}

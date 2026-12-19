@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ place.name }} | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/nature_place.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="nature-place-page">
+
+    <!-- Breadcrumb -->
+    <nav class="nature-breadcrumb">
+        <a href="{{ url_for('home') }}">الرئيسية</a>
+        <span>/</span>
+        <a href="{{ url_for('nature_home') }}">الطبيعة المصرية</a>
+        <span>/</span>
+        <a href="{{ url_for('nature_category', category_slug=category.slug) }}">
+            {{ category.name }}
+        </a>
+        <span>/</span>
+        <a href="{{ url_for('nature_region', category_slug=category.slug, region_slug=region.slug) }}">
+            {{ region.name }}
+        </a>
+        <span>/</span>
+        <span>{{ place.name }}</span>
+    </nav>
+
+    <!-- Hero Image -->
+    <section class="nature-place-hero">
+        <img
+            src="{{ url_for('static', filename=place.image) }}"
+            alt="{{ place.name }}"
+        >
+    </section>
+
+    <!-- Place Information -->
+    <section class="nature-place-content">
+
+        <span class="nature-place-kicker">
+            {{ category.name }} · {{ region.name }}
+        </span>
+
+        <h1>{{ place.name }}</h1>
+
+        {% if place.location %}
+        <p class="nature-place-location">
+            <span>📍</span>
+            {{ place.location }}
+        </p>
+        {% endif %}
+
+        {% if place.description %}
+        <div class="nature-place-description">
+            <p>{{ place.description }}</p>
+        </div>
+        {% endif %}
+
+        {% if place.features %}
+        <section class="nature-place-features">
+            <h2>مميزات المكان</h2>
+
+            <div class="nature-features-grid">
+                {% for feature in place.features %}
+                <div class="nature-feature-item">
+                    {{ feature }}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="nature-place-actions">
+
+            {% if place.wiki_url %}
+            <a
+                href="{{ place.wiki_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nature-place-action-button"
+            >
+                اعرف المزيد ↗
+            </a>
+            {% endif %}
+
+            <a
+                href="{{ url_for('nature_region', category_slug=category.slug, region_slug=region.slug) }}"
+                class="nature-place-action-button"
+            >
+                العودة إلى {{ region.name }}
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

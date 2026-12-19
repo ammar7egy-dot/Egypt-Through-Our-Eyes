@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}تاريخنا وحضارتنا | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/history.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="history-page">
+
+    <header class="history-hero">
+        <span class="history-eyebrow">رحلة عبر آلاف السنين</span>
+
+        <h1>تاريخنا وحضارتنا</h1>
+
+        <p>
+            تعرّف على المحطات التاريخية التي شكّلت مصر،
+            من بدايات الحضارة المصرية القديمة إلى تاريخ الجمهورية.
+        </p>
+
+        <div class="history-count">
+            <strong>{{ eras_count }}</strong>
+            <span>عصرًا وفترة تاريخية</span>
+        </div>
+    </header>
+
+    <div class="history-intro">
+        <h2>الخط الزمني لتاريخ مصر</h2>
+        <p>
+            اختر العصر الذي تريد التعرف عليه.
+        </p>
+    </div>
+
+    {% set ns = namespace(number=0) %}
+
+    <div class="history-sections">
+
+        {% for section in sections %}
+
+        <section class="history-section" id="{{ section.slug }}">
+
+            <header class="history-section-heading">
+                <span class="history-section-icon" aria-hidden="true">
+                    {{ section.icon }}
+                </span>
+
+                <h2>{{ section.name }}</h2>
+
+                <span class="history-section-rule"></span>
+            </header>
+
+            <div class="history-timeline">
+
+                {% for era in section.eras %}
+                {% set ns.number = ns.number + 1 %}
+
+                <a
+                    href="{{ url_for('history_era', era_slug=era[1]) }}"
+                    class="history-era {% if era[0] == 'الاحتلال البريطاني' %}history-era-overlap{% endif %}"
+                >
+
+                    <span class="history-era-number">
+                        {{ ns.number }}
+                    </span>
+
+                    <div class="history-era-info">
+                        <h3>{{ era[0] }}</h3>
+                        <span>{{ era[2] }}</span>
+                    </div>
+
+                    {% if era[0] == 'الاحتلال البريطاني' %}
+                    <p class="history-era-note">
+                        فترة احتلال تداخلت زمنيًا مع عصر الخديوية
+                        والسلطنة والمملكة المصرية.
+                    </p>
+                    {% endif %}
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        {% endfor %}
+
+    </div>
+
+    <aside class="history-note">
+        <strong>ملاحظة تاريخية</strong>
+
+        <p>
+            يُعرض الاحتلال البريطاني كفترة مستقلة للتوضيح،
+            مع أنه تزامن مع عدد من العصور السياسية في مصر الحديثة.
+        </p>
+    </aside>
+
+</section>
+{% endblock %}

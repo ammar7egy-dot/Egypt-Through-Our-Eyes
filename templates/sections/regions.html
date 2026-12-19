@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}أقاليم مصر | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/regions.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="regions-page">
+
+    <header class="regions-hero">
+        <div class="regions-hero-content">
+            <span class="regions-eyebrow">التقسيم الجغرافي لمصر</span>
+
+            <h1>أقاليم مصر</h1>
+
+            <p>
+                اكتشف أقاليم مصر التسعة، وتعرّف على المحافظات التابعة
+                لكل إقليم، ومدنه وخصائصه الجغرافية.
+            </p>
+
+            <div class="regions-stats">
+                <div class="region-stat">
+                    <strong>{{ regions|length }}</strong>
+                    <span>أقاليم</span>
+                </div>
+
+                <div class="region-stat">
+                    <strong>27</strong>
+                    <span>محافظة</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="regions-hero-symbol" aria-hidden="true">𓂀</div>
+    </header>
+
+    <div class="regions-section-heading">
+        <div>
+            <span class="regions-eyebrow">استكشف مصر</span>
+            <h2>الأقاليم المصرية</h2>
+            <p>اختر إقليمًا للتعرف على محافظاته وتفاصيله.</p>
+        </div>
+    </div>
+
+    <div class="regions-grid">
+        {% for region in regions %}
+        <a
+            href="{{ url_for('region_detail', slug=region.slug) }}"
+            class="region-card"
+        >
+            <div class="region-card-top">
+                <span class="region-card-number">
+                    {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <span class="region-card-arrow">←</span>
+            </div>
+
+            <div class="region-card-content">
+                <h3>{{ region.name }}</h3>
+                <p>{{ region.description }}</p>
+            </div>
+
+            <div class="region-card-footer">
+                <span>
+                    {{ region.governorates_count }} محافظات
+                </span>
+
+                <span class="region-card-link">
+                    اكتشف الإقليم
+                </span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <footer class="regions-note">
+        <span>معلومة</span>
+        <p>
+            يعتمد هذا القسم تقسيم الأقاليم المعتمد داخل مشروع
+            «مصر في عيوننا».
+        </p>
+    </footer>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ era.name }} | تاريخنا وحضارتنا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/history.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="history-page history-era-page">
+
+    <header class="history-hero">
+        <span class="history-eyebrow">{{ section_name }}</span>
+
+        <h1>{{ era.name }}</h1>
+
+        <p>رحلة في تاريخ مصر وحضارتها.</p>
+
+        <div class="history-count">
+            <strong>{{ era.period }}</strong>
+            <span>الفترة الزمنية</span>
+        </div>
+
+        <div class="history-count">
+            <strong>{{ era.duration }}</strong>
+            <span>المدة الزمنية</span>
+        </div>
+    </header>
+
+    <section class="history-detail-section">
+        <h2>نبذة تاريخية</h2>
+        <p>{{ era.overview }}</p>
+    </section>
+
+    <section class="history-detail-section">
+        <h2>أهم الأحداث التاريخية</h2>
+
+        <div class="history-events">
+            {% for event in era.events %}
+            <article class="history-detail-card">
+                <span class="history-detail-date">{{ event.date }}</span>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="history-detail-section">
+        <h2>أهم الآثار والمعالم</h2>
+
+        <div class="history-landmarks">
+            {% for landmark in era.landmarks %}
+            <article class="history-detail-card">
+
+                <img
+                    src="{{ url_for('static', filename=landmark.image) }}"
+                    alt="{{ landmark.name }}"
+                    class="history-landmark-image"
+                    loading="lazy"
+                >
+
+                <h3>{{ landmark.name }}</h3>
+                <p>{{ landmark.description }}</p>
+
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="history-intro">
+        <a href="{{ url_for('history_home') }}" class="history-back-link">
+            العودة إلى الخط الزمني لتاريخ مصر
+        </a>
+    </div>
+
+</section>
+{% endblock %}
