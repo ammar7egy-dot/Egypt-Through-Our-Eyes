@@ -13,7 +13,7 @@ def serve_static(filename):
     assets = request.environ["workers.env"].ASSETS
 
     asset_response = run_sync(
-        assets.fetch(f"https://assets.local/static/{filename}")
+        assets.fetch(f"https://assets.local/{filename}")
     )
 
     body = run_sync(asset_response.bytes())
