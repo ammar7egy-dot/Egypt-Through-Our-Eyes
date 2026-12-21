@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}مستقبل مصر | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/future.css') }}?v=4">
+{% endblock %}
+
+{% block content %}
+<main class="future-page">
+
+    <header class="future-hero">
+        <span class="future-eyebrow">نحو غدٍ أفضل</span>
+        <h1>مستقبل مصر</h1>
+        <p>
+            اكتشف آفاق التنمية والتطور في مصر，
+            وتعرّف على المجالات التي ترسم ملامح مستقبلها
+            نحو التقدم والازدهار.
+        </p>
+    </header>
+
+    <section class="future-section">
+
+        <div class="future-heading">
+            <h2>اكتشف مستقبل مصر</h2>
+            <p>رحلة بين أهم مجالات التنمية والتطور في مصر.</p>
+        </div>
+
+        <div class="future-grid">
+
+            {% for section in sections %}
+            <a href="{{ url_for('future_category', category_id=section.id) }}"
+               class="future-card">
+
+                <div class="future-card-icon">
+                    {{ section.icon }}
+                </div>
+
+                <div class="future-card-content">
+                    <h3>{{ section.name }}</h3>
+                    <p>{{ section.description }}</p>
+                </div>
+
+                <span class="future-card-arrow">←</span>
+
+            </a>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ section.name }} | مستقبل مصر
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/future.css') }}?v=4">
+{% endblock %}
+
+{% block content %}
+<main class="future-page future-content-page">
+
+    <header class="future-content-hero">
+
+        <span class="future-eyebrow">مستقبل مصر</span>
+
+        <h1>{{ section.name }}</h1>
+
+        <p>{{ section.description }}</p>
+
+    </header>
+
+    <section class="future-section">
+
+        <div class="future-heading">
+            <h2>أهم المشروعات</h2>
+            <p>أبرز المشروعات التي ترسم مستقبل هذا المجال في مصر.</p>
+        </div>
+
+        <div class="future-projects-grid">
+
+            {% for project in category.get("projects", []) %}
+
+            <a href="{{ url_for(
+                'future_page',
+                category_id=section.id,
+                project_id=project.id
+            ) }}" class="future-project-card">
+
+                <div class="future-project-content">
+
+                    <h3>{{ project.name }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                </div>
+
+                <span class="future-card-arrow">←</span>
+
+            </a>
+
+            {% else %}
+
+            <p class="future-empty-message">
+                سيتم إضافة المشروعات قريبًا.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

@@ -12,7 +12,7 @@ from app.history_routes import register_history_routes
 from app.heroes_routes import register_heroes_routes
 from app.statistics_routes import register_statistics_routes
 from app.culture_routes import register_culture_routes
-
+from app.future_routes import register_future_routes
 
 def register_routes(app):
 
@@ -180,3 +180,4 @@ def register_routes(app):
     register_heroes_routes(app)
     register_statistics_routes(app)
     register_culture_routes(app)
+    register_future_routes(app)
