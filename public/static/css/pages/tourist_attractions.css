@@ -1,0 +1,186 @@
+
+.attractions-page {
+    width: 100%;
+    animation: attractionsFadeIn 0.6s ease;
+}
+
+.attractions-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 40px;
+    margin-bottom: 35px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(212, 175, 55, 0.16),
+            transparent 35%
+        ),
+        var(--card-bg);
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.attractions-hero h1 {
+    margin: 0 0 15px;
+    color: var(--text-primary);
+    font-size: clamp(27px, 4vw, 42px);
+}
+
+.attractions-hero > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.attractions-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+.attractions-count strong {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.attraction-card {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--card-bg);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.attraction-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.attraction-image-link {
+    display: block;
+    overflow: hidden;
+    height: 215px;
+    background: var(--bg-secondary);
+    border-radius: 18px 18px 0 0;
+}
+
+.attraction-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    transition: transform 0.5s ease;
+}
+
+.attraction-card:hover .attraction-image {
+    transform: scale(1.06);
+}
+
+.attraction-card-content {
+    padding: 20px;
+}
+
+.attraction-category {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.attraction-card h2 {
+    margin: 14px 0 10px;
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.attraction-location {
+    margin: 0 0 12px;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.attraction-intro {
+    min-height: 75px;
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.attraction-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+}
+
+.attraction-details-link:hover {
+    gap: 10px;
+}
+
+@keyframes attractionsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1100px) {
+    .attractions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .attractions-hero {
+        padding: 35px 18px;
+    }
+
+    .attractions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attraction-image-link {
+        height: 220px;
+    }
+}
+.attraction-image-link,
+.attraction-image {
+    border-radius: 18px !important;
+}

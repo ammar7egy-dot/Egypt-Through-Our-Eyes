@@ -11,6 +11,7 @@ from app.nature_routes import register_nature_routes
 from app.history_routes import register_history_routes
 from app.heroes_routes import register_heroes_routes
 from app.statistics_routes import register_statistics_routes
+from app.culture_routes import register_culture_routes
 
 
 def register_routes(app):
@@ -178,3 +179,4 @@ def register_routes(app):
     register_history_routes(app)
     register_heroes_routes(app)
     register_statistics_routes(app)
+    register_culture_routes(app)

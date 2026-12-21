@@ -1,0 +1,555 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ place.name }} | ثقافتنا وهويتنا
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/culture.css', v=5) }}">
+{% endblock %}
+
+{% block content %}
+<main class="culture-page culture-content-page">
+
+    <header class="culture-content-hero">
+        <span class="culture-eyebrow">
+            {{ section.name }}
+        </span>
+
+        <h1>{{ place.name }}</h1>
+
+        <p>{{ place.description }}</p>
+    </header>
+
+    {% if section.id == "cuisine" %}
+
+    <section class="cuisine-detail">
+
+        {% if place.image %}
+        <div class="cuisine-detail-image">
+            <img
+                src="{{ url_for('static', filename=place.image) }}"
+                alt="{{ place.name }}"
+                loading="lazy">
+        </div>
+        {% endif %}
+
+        <div class="cuisine-detail-content">
+
+            <section class="cuisine-history">
+
+                <div class="culture-heading">
+                    <h2>حكاية الطبق وتاريخه</h2>
+                </div>
+
+                {% for paragraph in place.history %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+            </section>
+
+            <div class="cuisine-columns">
+
+                <section class="cuisine-panel">
+
+                    <h2>المكونات</h2>
+
+                    <ul class="cuisine-list">
+                        {% for ingredient in place.ingredients %}
+                        <li>{{ ingredient }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </section>
+
+                <section class="cuisine-panel">
+
+                    <h2>طريقة التحضير</h2>
+
+                    <ol class="cuisine-steps">
+                        {% for step in place.preparation %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% elif section.id == "arts" %}
+
+    <section class="arts-detail">
+
+        {% if place.image %}
+        <div class="arts-detail-image">
+            <img
+                src="{{ url_for('static', filename=place.image) }}"
+                alt="{{ place.name }}"
+                loading="lazy">
+        </div>
+        {% endif %}
+
+        <div class="arts-detail-content">
+
+            <section class="arts-detail-section">
+
+                <h2>عن {{ place.name }}</h2>
+
+                {% for paragraph in place.content %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+            </section>
+
+            {% if place.facts %}
+            <section class="arts-detail-section">
+
+                <h2>معلومات مهمة</h2>
+
+                <ul>
+                    {% for fact in place.facts %}
+                    <li>{{ fact }}</li>
+                    {% endfor %}
+                </ul>
+
+            </section>
+            {% endif %}
+
+        </div>
+
+        {% if place.id == "egyptian-music" and place.music_types %}
+        <section class="music-types-section">
+
+            <h2>أنواع الموسيقى المصرية</h2>
+
+            <div class="music-types-grid">
+
+                {% for music in place.music_types %}
+                <article class="music-type-card">
+
+                    <h3>{{ music.name }}</h3>
+
+                    <p>{{ music.description }}</p>
+
+                    <div class="music-audio">
+
+                        <h4>استمع إلى المقطع</h4>
+
+                        <audio controls preload="none">
+                            <source
+                                src="{{ url_for('static', filename=music.audio) }}"
+                                {% if music.audio.endswith('.ogg') %}
+                                type="audio/ogg"
+                                {% else %}
+                                type="audio/mpeg"
+                                {% endif %}>
+                            متصفحك لا يدعم تشغيل الصوت.
+                        </audio>
+
+                    </div>
+
+                </article>
+                {% endfor %}
+
+            </div>
+
+        </section>
+        {% endif %}
+
+    </section>
+
+    {% elif place.id == "egyptian-dialects" %}
+
+    <section class="culture-section">
+
+        <div class="culture-heading">
+            <h2>اللهجات المصرية</h2>
+            <p>تعرف على التنوع اللهجي في مناطق مصر المختلفة.</p>
+        </div>
+
+        <div class="culture-items-grid">
+
+            {% for dialect in EGYPTIAN_DIALECTS %}
+
+            <a href="{{ url_for(
+                            'culture_dialect',
+                            dialect_id=dialect.id
+                        ) }}"
+               class="culture-item-card">
+
+                <div class="culture-item-info">
+
+                    <span class="culture-item-icon">🗣️</span>
+
+                    <h3>{{ dialect.name }}</h3>
+
+                    <p>{{ dialect.description }}</p>
+
+                    <span class="culture-item-link">
+                        اكتشف المزيد ←
+                    </span>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% elif place.id == "egyptian-words" %}
+
+    <section class="culture-section">
+
+        <div class="culture-heading">
+            <h2>كلمات من مصر</h2>
+            <p>تعرف على الكلمات ومعانيها وأمثلة استخدامها ومناطق تداولها.</p>
+        </div>
+
+        {% for group in place.words %}
+
+        <section class="word-category">
+
+            <h2 class="word-category-title">
+                {{ group["category"] }}
+            </h2>
+
+            <div class="dialect-words-grid">
+
+                {% for word in group["items"] %}
+
+                <article class="dialect-word-card">
+
+                    <h3>{{ word.word }}</h3>
+
+                    <p class="dialect-word-meaning">
+                        {{ word.meaning }}
+                    </p>
+
+                    {% if word.dialect %}
+                    <div class="dialect-word-example">
+                        <span>اللهجة أو المنطقة:</span>
+                        <p>{{ word.dialect }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if word.example %}
+                    <div class="dialect-word-example">
+                        <span>مثال:</span>
+                        <p>{{ word.example }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if word.comparison %}
+                    <div class="dialect-word-comparison">
+                        <span>ملاحظة:</span>
+                        <p>{{ word.comparison }}</p>
+                    </div>
+                    {% endif %}
+
+                </article>
+
+                {% else %}
+
+                <p class="culture-empty-message">
+                    لا توجد كلمات في هذه المجموعة حاليًا.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <p class="culture-empty-message">
+            لا توجد كلمات مضافة حاليًا.
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+    {% elif place.id == "foreign-influences" %}
+
+    <section class="culture-section">
+
+        <div class="culture-heading">
+            <h2>التأثيرات اللغوية الأجنبية</h2>
+            <p>
+                كلمات من لغات مختلفة دخلت إلى العامية المصرية
+                وأصبحت جزءًا من الاستخدام اليومي.
+            </p>
+        </div>
+
+        <article class="culture-place-article">
+
+            <div class="culture-place-content">
+
+                {% for paragraph in place.content %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+        {% for group in place.words %}
+
+        <section class="word-category">
+
+            <h2 class="word-category-title">
+                {{ group["category"] }}
+            </h2>
+
+            <div class="dialect-words-grid">
+
+                {% for word in group["items"] %}
+
+                <article class="dialect-word-card">
+
+                    <h3>{{ word.word }}</h3>
+
+                    <div class="dialect-word-example">
+                        <span>الأصل اللغوي:</span>
+                        <p>{{ word.origin }}</p>
+                    </div>
+
+                    <p class="dialect-word-meaning">
+                        {{ word.meaning }}
+                    </p>
+
+                    {% if word.example %}
+                    <div class="dialect-word-example">
+                        <span>مثال على الاستخدام:</span>
+                        <p>{{ word.example }}</p>
+                    </div>
+                    {% endif %}
+
+                </article>
+
+                {% else %}
+
+                <p class="culture-empty-message">
+                    لا توجد كلمات في هذه المجموعة حاليًا.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <p class="culture-empty-message">
+            لا توجد كلمات مضافة حاليًا.
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+    {% elif section.id in ["heritage", "celebrations"] and place.entries %}
+
+    <section class="culture-section heritage-detail">
+
+        <div class="culture-heading">
+            <h2>استكشف {{ place.name }}</h2>
+            <p>
+                تعرف على هذا الجانب من التراث المصري
+                واكتشف عناصره وتفاصيله.
+            </p>
+        </div>
+
+        {% if place.image %}
+        <div class="culture-place-image">
+            <img
+                src="{{ url_for('static', filename=place.image) }}"
+                alt="{{ place.name }}"
+                loading="lazy">
+        </div>
+        {% endif %}
+
+        {% if place.content %}
+        <article class="culture-place-article">
+
+            <div class="culture-place-content">
+
+                {% for paragraph in place.content %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
+
+            </div>
+
+        </article>
+        {% endif %}
+
+        <div class="heritage-entries-grid">
+
+            {% for entry in place.entries %}
+
+            <article class="heritage-entry-card">
+
+                <span class="heritage-entry-number">
+                    {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <h3>{{ entry.name }}</h3>
+
+                <p>{{ entry.description }}</p>
+
+            </article>
+
+            {% else %}
+
+            <p class="culture-empty-message">
+                لا توجد عناصر مضافة إلى هذا القسم حاليًا.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% elif place.timeline %}
+
+    <section class="culture-timeline">
+
+        <div class="culture-timeline-heading">
+            <h2>رحلة اللغة المصرية عبر التاريخ</h2>
+            <p>تعرف على المراحل التاريخية لتطور اللغة في مصر.</p>
+        </div>
+
+        <div class="culture-timeline-list">
+
+            {% for event in place.timeline %}
+
+            <article class="culture-timeline-card">
+
+                <div class="culture-timeline-period">
+                    {{ event.period }}
+                </div>
+
+                <h3>{{ event.name }}</h3>
+
+                <div class="culture-timeline-details">
+
+                    <div class="culture-timeline-description">
+                        <p>{{ event.description }}</p>
+                    </div>
+
+                    {% if event.image %}
+                    <div class="culture-timeline-image">
+                        <img
+                            src="{{ url_for('static', filename=event.image) }}"
+                            alt="{{ event.name }}"
+                            loading="lazy">
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <article class="culture-place-article">
+
+        {% if place.image %}
+        <div class="culture-place-image">
+            <img
+                src="{{ url_for('static', filename=place.image) }}"
+                alt="{{ place.name }}"
+                loading="lazy">
+        </div>
+        {% endif %}
+
+        <div class="culture-place-content">
+
+            {% for paragraph in place.content %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+
+            {% if place.facts %}
+            <section class="culture-facts">
+
+                <h2>معلومات مهمة</h2>
+
+                <ul>
+                    {% for fact in place.facts %}
+                    <li>{{ fact }}</li>
+                    {% endfor %}
+                </ul>
+
+            </section>
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% endif %}
+
+    {% if place.gallery %}
+
+    <section class="culture-gallery">
+
+        <div class="culture-heading">
+            <h2>معرض الصور</h2>
+            <p>
+                مجموعة من الصور التي تعرض تفاصيل {{ place.name }}.
+            </p>
+        </div>
+
+        <div class="culture-gallery-grid">
+
+            {% for gallery_image in place.gallery %}
+
+            <figure class="culture-gallery-item">
+
+                <img
+                    src="{{ url_for('static', filename=gallery_image.image) }}"
+                    alt="{{ gallery_image.name }}"
+                    loading="lazy">
+
+                <figcaption class="culture-gallery-caption">
+                    {{ gallery_image.name }}
+                </figcaption>
+
+            </figure>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <a href="{{ url_for(
+                    'culture_category',
+                    category_id=section.id
+                ) }}"
+       class="culture-item-link">
+        ← العودة إلى {{ section.name }}
+    </a>
+
+</main>
+{% endblock %}

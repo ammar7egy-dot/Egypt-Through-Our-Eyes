@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ section.name }} | ثقافتنا وهويتنا
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/culture.css', v=4) }}">
+{% endblock %}
+
+{% block content %}
+<main class="culture-page culture-content-page">
+
+    <header class="culture-content-hero">
+        <span class="culture-eyebrow">ثقافتنا وهويتنا</span>
+
+        <h1>{{ section.name }}</h1>
+
+        <p>{{ section.description }}</p>
+    </header>
+
+    <section class="culture-section">
+
+        <div class="culture-heading">
+            <h2>اكتشف {{ section.name }}</h2>
+            <p>اختر موضوعًا للتعرف عليه بصورة أعمق.</p>
+        </div>
+
+        <div class="culture-items-grid">
+
+            {% for item in items %}
+
+            <a href="{{ url_for(
+                            'culture_place',
+                            category_id=section.id,
+                            place_id=item.id
+                        ) }}"
+               class="culture-item-card">
+
+                {% if item.image %}
+                <div class="culture-item-image">
+                    <img
+                        src="{{ url_for('static', filename=item.image) }}"
+                        alt="{{ item.name }}"
+                        loading="lazy">
+                </div>
+                {% endif %}
+
+                <div class="culture-item-info">
+
+                    {% if item.icon %}
+                    <span class="culture-item-icon">
+                        {{ item.icon }}
+                    </span>
+                    {% endif %}
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>{{ item.description }}</p>
+
+                    <span class="culture-item-link">
+                        اكتشف المزيد ←
+                    </span>
+
+                </div>
+
+            </a>
+
+            {% else %}
+
+            <p class="culture-empty-message">
+                لا توجد موضوعات متاحة حاليًا.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,207 @@
+
+.attraction-detail-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: detailFadeIn 0.6s ease;
+}
+
+.attraction-back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.attraction-detail-hero {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background: var(--card-bg);
+}
+
+.attraction-detail-image-wrapper {
+    height: 420px;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border-radius: 22px;
+}
+
+.attraction-detail-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.attraction-detail-heading {
+    padding: 30px;
+}
+
+.attraction-detail-category {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attraction-detail-heading h1 {
+    margin: 17px 0 12px;
+    color: var(--text-primary);
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+.attraction-detail-location {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.attraction-detail-intro {
+    margin: 18px 0 0;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+.attraction-description-section,
+.attraction-information-section,
+.attraction-external-link {
+    margin-top: 25px;
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--card-bg);
+}
+
+.attraction-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.attraction-section-heading span {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.attraction-section-heading h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 22px;
+}
+
+.attraction-description-section > p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 2.1;
+    font-size: 15px;
+}
+
+.attraction-information-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.attraction-information-section .attraction-section-heading {
+    grid-column: 1 / -1;
+}
+
+.attraction-information-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--bg-secondary);
+}
+
+.attraction-information-card span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.attraction-information-card strong {
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.attraction-external-link {
+    text-align: center;
+}
+
+.attraction-external-link h2 {
+    margin: 0 0 12px;
+    color: var(--text-primary);
+}
+
+.attraction-external-link p {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.attraction-external-link a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: #171717;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.attraction-external-link a:hover {
+    transform: translateY(-3px);
+}
+
+.attraction-bottom-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@keyframes detailFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    .attraction-detail-image-wrapper {
+        height: 250px;
+    }
+
+    .attraction-detail-heading,
+    .attraction-description-section,
+    .attraction-information-section,
+    .attraction-external-link {
+        padding: 20px;
+    }
+
+    .attraction-information-section {
+        grid-template-columns: 1fr;
+    }
+
+    .attraction-information-section .attraction-section-heading {
+        grid-column: auto;
+    }
+}

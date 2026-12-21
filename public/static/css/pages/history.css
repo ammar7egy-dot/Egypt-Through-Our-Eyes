@@ -1,0 +1,430 @@
+
+.history-page {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.history-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 42px 38px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        var(--surface),
+        var(--surface-light)
+    );
+}
+
+.history-eyebrow,
+.history-section-heading h2 {
+    color: var(--gold);
+}
+
+.history-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.history-hero h1 {
+    margin: 12px 0;
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.history-hero > p,
+.history-intro p,
+.history-note p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.history-hero > p {
+    max-width: 650px;
+    font-size: 15px;
+}
+
+.history-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.history-count strong {
+    color: var(--gold);
+    font-size: 24px;
+}
+
+.history-count span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.history-intro {
+    margin: 38px 0 28px;
+    text-align: center;
+}
+
+.history-intro h2 {
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.history-intro p {
+    font-size: 14px;
+}
+
+.history-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+}
+
+.history-section {
+    padding: 25px 22px 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.history-section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.history-section-icon {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.history-section-heading h2 {
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+.history-section-rule {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        to left,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    opacity: 0.8;
+}
+
+/* Vertical timeline */
+
+.history-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    padding: 0 0 4px;
+}
+
+.history-timeline::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 50%;
+    width: 2px;
+    background: var(--border);
+    content: "";
+    transform: translateX(50%);
+}
+
+/* Era cards */
+
+.history-era {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: min(100%, 650px);
+    min-height: 76px;
+    padding: 13px 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface-light);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.history-era:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.history-era-number {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.history-era-info {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.history-era-info h3 {
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* Clickable era cards */
+
+a.history-era {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.history-era:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.history-era-info > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* British occupation overlap */
+
+.history-era-overlap {
+    flex-wrap: wrap;
+    border-style: dashed;
+    border-color: var(--gold);
+}
+
+.history-era-note {
+    width: 100%;
+    padding-right: 49px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Historical note */
+
+.history-note {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-right: 3px solid var(--gold);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.history-note strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gold);
+}
+
+.history-note p {
+    font-size: 13px;
+}
+
+/* Historical era details */
+
+.history-era-page {
+    max-width: 1050px;
+}
+
+.history-era-page .history-hero {
+    text-align: center;
+    padding: 48px 30px;
+}
+
+.history-era-page .history-hero h1 {
+    color: var(--gold);
+    margin: 18px 0;
+}
+
+.history-era-page .history-hero > p {
+    margin: 0 auto;
+}
+
+.history-era-page .history-count {
+    margin: 22px 6px 0;
+    vertical-align: top;
+}
+
+.history-detail-section {
+    margin-top: 30px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.history-detail-section > h2 {
+    position: relative;
+    margin-bottom: 24px;
+    padding-right: 15px;
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.history-detail-section > h2::before {
+    position: absolute;
+    right: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--gold);
+    content: "";
+}
+
+.history-detail-section > p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 2.2;
+    white-space: pre-line;
+}
+
+/* Events and landmarks */
+
+.history-events,
+.history-landmarks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.history-detail-card {
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-light);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.history-detail-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.history-detail-card h3 {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.history-detail-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Landmark images */
+
+.history-landmark-image {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.history-detail-date {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Back link */
+
+.history-back-link {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.history-back-link:hover {
+    background: var(--gold);
+    color: var(--background);
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .history-hero {
+        padding: 30px 22px;
+    }
+
+    .history-section {
+        padding: 20px 12px 24px;
+    }
+
+    .history-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .history-era {
+        width: 96%;
+        padding: 12px;
+    }
+
+    .history-era-info h3 {
+        font-size: 13px;
+    }
+
+    .history-era-info > span {
+        font-size: 11px;
+    }
+
+    .history-detail-section {
+        padding: 20px 15px;
+    }
+
+    .history-events,
+    .history-landmarks {
+        grid-template-columns: 1fr;
+    }
+
+    .history-era-page .history-hero {
+        padding: 32px 18px;
+    }
+
+    .history-detail-section > h2 {
+        font-size: 19px;
+    }
+
+    .history-landmark-image {
+        height: 190px;
+    }
+}

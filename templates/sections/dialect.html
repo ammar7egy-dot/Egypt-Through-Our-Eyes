@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ dialect.name }} | اللهجات المصرية
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/culture.css', v=5) }}">
+{% endblock %}
+
+{% block content %}
+<main class="culture-page culture-content-page dialect-page">
+
+    <header class="culture-content-hero">
+        <span class="culture-eyebrow">
+            اللهجات المصرية
+        </span>
+
+        <h1>{{ dialect.name }}</h1>
+
+        <p>{{ dialect.description }}</p>
+    </header>
+
+    {% if dialect.content %}
+    <article class="culture-place-article">
+
+        <div class="culture-place-content">
+
+            {% for paragraph in dialect.content %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+
+        </div>
+
+    </article>
+    {% endif %}
+
+    <a href="{{ url_for(
+                    'culture_place',
+                    category_id='language',
+                    place_id='egyptian-dialects'
+                ) }}"
+       class="culture-item-link">
+
+        ← العودة إلى اللهجات المصرية
+
+    </a>
+
+</main>
+{% endblock %}

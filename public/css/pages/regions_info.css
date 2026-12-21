@@ -1,0 +1,105 @@
+
+/* Region Details Page */
+
+/* Region Logo */
+
+.region-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 48px;
+}
+
+/* Governorates Section */
+
+.region-governorates-section {
+    margin-top: 40px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.region-governorates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.region-governorate-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.region-governorate-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: var(--surface-light);
+}
+
+.region-governorate-card img {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    padding: 5px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.region-governorate-card > div {
+    min-width: 0;
+}
+
+.region-governorate-card h3 {
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: 19px;
+}
+
+.region-governorate-card span {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .region-governorates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .region-governorates-section {
+        padding: 18px;
+    }
+
+    .region-governorates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .region-governorate-card {
+        gap: 14px;
+        padding: 15px;
+    }
+
+    .region-governorate-card img {
+        width: 58px;
+        height: 58px;
+    }
+}

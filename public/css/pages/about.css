@@ -1,0 +1,268 @@
+
+/* About Hero */
+
+.about-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 330px;
+    overflow: hidden;
+    padding: 45px;
+    border: 1px solid #33435d;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #101c33, #1a3150);
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.about-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #d7b15e66;
+    border-radius: 30px;
+    color: #e5c77e;
+    font-size: 12px;
+}
+
+.about-hero h1 {
+    margin: 22px 0 12px;
+    color: white;
+    font-size: clamp(38px, 6vw, 62px);
+}
+
+.about-hero h1 span {
+    color: #e0b95e;
+}
+
+.about-hero p {
+    max-width: 540px;
+    color: #c3cede;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.about-button,
+.about-closing a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 23px;
+    border-radius: 9px;
+    background: #d7b15e;
+    color: #101c33;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.about-button:hover,
+.about-closing a:hover {
+    background: #edca7d;
+    transform: translateY(-3px);
+}
+
+.about-symbol {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d7b15e;
+    font-size: 190px;
+    opacity: 0.13;
+}
+
+/* Sections */
+
+.about-section {
+    margin-top: 45px;
+}
+
+.about-heading {
+    margin-bottom: 23px;
+}
+
+.about-heading > span {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.about-heading h2 {
+    margin: 9px 0;
+    color: var(--text);
+    font-size: 27px;
+}
+
+.about-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Story */
+
+.about-story {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.about-story-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    background: var(--surface-light);
+    font-size: 30px;
+}
+
+.about-story p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.about-story p:last-child {
+    margin-bottom: 0;
+}
+
+/* Cards */
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.about-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.about-card > span {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.about-card h3 {
+    margin: 13px 0 9px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Journey */
+
+.about-journey-list {
+    display: grid;
+    gap: 13px;
+}
+
+.about-journey-list > div {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 17px 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+}
+
+.about-journey-list strong {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.about-journey-list span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.about-journey-list b {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.about-journey-list small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* Closing */
+
+.about-closing {
+    margin-top: 45px;
+    padding: 40px 25px;
+    border: 1px solid #d7b15e55;
+    border-radius: 18px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.about-closing > span {
+    color: var(--gold);
+    font-size: 45px;
+}
+
+.about-closing h2 {
+    margin: 15px 0 10px;
+    color: var(--text);
+    font-size: 25px;
+}
+
+.about-closing p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .about-hero {
+        min-height: 380px;
+        padding: 25px;
+    }
+
+    .about-symbol {
+        left: -25px;
+        font-size: 135px;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-story {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .about-closing {
+        padding: 30px 18px;
+    }
+}

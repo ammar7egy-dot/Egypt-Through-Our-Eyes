@@ -1,0 +1,431 @@
+
+/* Explore Hero */
+
+.explore-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+    border: 1px solid #33435d;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #101c33, #1a3150);
+}
+
+.explore-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.explore-badge {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid #d7b15e66;
+    border-radius: 30px;
+    color: #e5c77e;
+    font-size: 12px;
+}
+
+.explore-hero h1 {
+    margin: 22px 0 12px;
+    color: #fff;
+    font-size: clamp(42px, 6vw, 68px);
+}
+
+.explore-hero h1 span {
+    color: #e0b95e;
+}
+
+.explore-hero p {
+    max-width: 550px;
+    color: #c3cede;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.explore-hero .primary-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: #d7b15e;
+    color: #101c33;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-hero .primary-button:hover {
+    background: #edca7d;
+    transform: translateY(-3px);
+}
+
+.explore-hero-decoration {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.explore-eye {
+    color: #d7b15e;
+    font-size: 180px;
+    opacity: 0.13;
+}
+
+.explore-hero-star {
+    position: absolute;
+    top: -35px;
+    left: 15px;
+    color: #e0b95e;
+    font-size: 35px;
+    opacity: 0.6;
+}
+
+/* Section Headings */
+
+.explore-intro,
+.explore-categories,
+.governorates-section {
+    margin-top: 45px;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-kicker {
+    color: #d7b15e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    margin: 9px 0;
+    color: var(--text);
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Statistics */
+
+.explore-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.explore-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 25px 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    transition: 0.3s;
+}
+
+.explore-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #d7b15e;
+}
+
+.stat-icon {
+    color: #d7b15e;
+    font-size: 25px;
+}
+
+.explore-stat-card strong {
+    color: #d7b15e;
+    font-size: 30px;
+}
+
+.explore-stat-card > span:last-child {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Explore Categories */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.explore-card {
+    position: relative;
+    min-height: 190px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: 0.3s;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px);
+    border-color: #d7b15e;
+}
+
+.explore-card-icon {
+    margin-bottom: 15px;
+    color: #d7b15e;
+    font-size: 30px;
+}
+
+.explore-card h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.explore-card p {
+    max-width: 450px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.coming-soon {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: var(--surface-light);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Governorates */
+
+.governorates-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 17px 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text-secondary);
+}
+
+.governorates-count strong {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.governorates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.governorate-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 19px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.governorate-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.governorate-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.governorate-number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--surface-light);
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.governorate-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.governorate-info h3 {
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.governorate-info p {
+    margin-bottom: 7px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.governorate-info p span {
+    color: var(--gold);
+}
+
+.governorate-region {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: var(--surface-light);
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.governorate-arrow {
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 19px;
+    opacity: 0.7;
+    transition: transform 0.25s;
+}
+
+.governorate-card:hover .governorate-arrow {
+    transform: translateX(-4px);
+}
+
+/* Search and Filters */
+
+.governorates-filters {
+    display: grid;
+    grid-template-columns: 1fr 250px auto;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.governorates-filters input,
+.governorates-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.governorates-filters input:focus,
+.governorates-filters select:focus {
+    border-color: var(--gold);
+}
+
+.governorates-filters input::placeholder {
+    color: var(--text-secondary);
+}
+
+.governorates-filters button {
+    padding: 12px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 11px;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.governorates-filters button:hover {
+    background: var(--gold);
+    color: #101c33;
+}
+
+.governorates-results {
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.governorate-card[hidden],
+.governorates-empty[hidden] {
+    display: none;
+}
+
+.governorates-empty {
+    padding: 45px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.governorates-empty span {
+    color: var(--gold);
+    font-size: 40px;
+}
+
+.governorates-empty h3 {
+    margin: 12px 0;
+    color: var(--text);
+}
+
+.governorates-empty p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .governorates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .explore-hero {
+        min-height: 400px;
+        padding: 25px;
+    }
+
+    .explore-hero-decoration {
+        left: -25px;
+        opacity: 0.5;
+    }
+
+    .explore-eye {
+        font-size: 130px;
+    }
+
+    .explore-stats,
+    .explore-grid,
+    .governorates-grid,
+    .governorates-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .governorate-card {
+        padding: 17px 14px;
+    }
+
+    .governorates-filters button {
+        min-height: 45px;
+    }
+}

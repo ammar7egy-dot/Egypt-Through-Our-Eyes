@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ place.name }} | ثقافتنا وهويتنا
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/culture.css', v=3) }}">
+{% endblock %}
+
+{% block content %}
+<main class="culture-page culture-content-page">
+
+    <header class="culture-content-hero">
+        <span class="culture-eyebrow">
+            {{ section.name }}
+        </span>
+
+        <h1>{{ place.name }}</h1>
+
+        <p>{{ place.description }}</p>
+    </header>
+
+    {% if place.timeline %}
+
+    <section class="culture-timeline">
+
+        <div class="culture-timeline-heading">
+            <h2>رحلة اللغة المصرية عبر التاريخ</h2>
+            <p>تعرف على المراحل التاريخية لتطور اللغة في مصر.</p>
+        </div>
+
+        <div class="culture-timeline-list">
+
+            {% for event in place.timeline %}
+
+            <article class="culture-timeline-card">
+
+                <div class="culture-timeline-period">
+                    {{ event.period }}
+                </div>
+
+                <h3>{{ event.name }}</h3>
+
+                <div class="culture-timeline-details">
+
+                    <div class="culture-timeline-description">
+                        <p>{{ event.description }}</p>
+                    </div>
+
+                    {% if event.image %}
+                    <div class="culture-timeline-image">
+                        <img
+                            src="{{ url_for('static', filename=event.image) }}"
+                            alt="{{ event.name }}"
+                            loading="lazy">
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <article class="culture-place-article">
+
+        {% if place.image %}
+        <div class="culture-place-image">
+            <img
+                src="{{ url_for('static', filename=place.image) }}"
+                alt="{{ place.name }}"
+                loading="lazy">
+        </div>
+        {% endif %}
+
+        <div class="culture-place-content">
+
+            {% for paragraph in place.content %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+
+            {% if place.facts %}
+            <section class="culture-facts">
+
+                <h2>معلومات مهمة</h2>
+
+                <ul>
+                    {% for fact in place.facts %}
+                    <li>{{ fact }}</li>
+                    {% endfor %}
+                </ul>
+
+            </section>
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% endif %}
+
+    <a href="{{ url_for('culture_category',
+                        category_id=section.id) }}"
+       class="culture-item-link">
+        ← العودة إلى {{ section.name }}
+    </a>
+
+</main>
+{% endblock %}

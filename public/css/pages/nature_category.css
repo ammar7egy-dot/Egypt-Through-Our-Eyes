@@ -1,0 +1,336 @@
+
+/* =====================================
+   NATURE CATEGORY PAGE
+===================================== */
+
+.nature-category-page {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 15px 30px 35px;
+    color: var(--text);
+}
+
+/* =====================================
+   BREADCRUMB
+===================================== */
+
+.nature-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.nature-breadcrumb a {
+    color: var(--gold);
+    transition: color 0.2s;
+}
+
+.nature-breadcrumb a:hover {
+    color: var(--gold-hover);
+}
+
+/* =====================================
+   CATEGORY HERO
+===================================== */
+
+.nature-category-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 300px;
+    padding: 50px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(215, 177, 94, 0.25);
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(215, 177, 94, 0.17),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #071629,
+            #102d4b 60%,
+            #17415c
+        );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.nature-category-hero::before {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    width: 350px;
+    height: 350px;
+    left: -120px;
+    bottom: -230px;
+    border: 1px solid rgba(215, 177, 94, 0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 30px rgba(215, 177, 94, 0.035),
+        0 0 0 60px rgba(215, 177, 94, 0.025);
+}
+
+.nature-category-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.nature-category-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #dfb86f;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.nature-category-hero h1 {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 900;
+}
+
+.nature-category-hero p {
+    max-width: 600px;
+    margin: 0;
+    color: #d1dce9;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.nature-category-icon {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(224, 185, 111, 0.17);
+    font-size: clamp(120px, 17vw, 200px);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* =====================================
+   CATEGORY STATISTICS
+===================================== */
+
+.nature-category-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.nature-category-stats div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nature-category-stats strong {
+    color: #e4bd78;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.nature-category-stats span {
+    color: #d1dce9;
+    font-size: 13px;
+}
+
+/* =====================================
+   REGIONS HEADING
+===================================== */
+
+.nature-regions-heading {
+    margin: 50px 0 25px;
+}
+
+.nature-regions-heading span {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.nature-regions-heading h2 {
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 850;
+}
+
+.nature-regions-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   REGION CARDS
+===================================== */
+
+.nature-regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.nature-region-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: var(--surface);
+    color: var(--text);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.nature-region-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.nature-region-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nature-region-number {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.nature-region-arrow {
+    color: var(--text-secondary);
+    font-size: 23px;
+    transition: transform 0.2s;
+}
+
+.nature-region-card:hover .nature-region-arrow {
+    transform: translateX(-5px);
+    color: var(--gold);
+}
+
+.nature-region-card-content {
+    flex: 1;
+    margin-top: 35px;
+}
+
+.nature-region-card-content h3 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.nature-region-card-content p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.nature-region-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.nature-region-link {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+/* =====================================
+   BACK LINK
+===================================== */
+
+.nature-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.nature-back-link:hover {
+    color: var(--gold);
+}
+
+.nature-back-link span {
+    font-size: 20px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+    .nature-regions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nature-category-hero {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .nature-category-page {
+        padding: 10px 18px 25px;
+    }
+
+    .nature-category-hero {
+        min-height: 280px;
+        padding: 30px 25px;
+    }
+
+    .nature-category-icon {
+        left: 3%;
+        font-size: 100px;
+        opacity: 0.5;
+    }
+
+    .nature-category-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .nature-regions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nature-regions-heading h2 {
+        font-size: 23px;
+    }
+}

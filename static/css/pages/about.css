@@ -266,3 +266,47 @@
         padding: 30px 18px;
     }
 }
+/* About Project Founder */
+.about-founder {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--card-bg, rgba(128, 128, 128, 0.08));
+    border: 1px solid var(--border-color, rgba(128, 128, 128, 0.15));
+}
+
+.about-founder-icon {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-size: 2.5rem;
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.about-founder-info h3 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+.about-founder-info span {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.about-founder-info p {
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .about-founder {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

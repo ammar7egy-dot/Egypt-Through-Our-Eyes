@@ -1,0 +1,281 @@
+
+/* ========================================
+   Nature Place - Details Page
+======================================== */
+
+.nature-place-page {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+    padding: 25px 0 80px;
+    direction: rtl;
+}
+
+/* Breadcrumb */
+
+.nature-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.nature-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nature-breadcrumb a:hover {
+    color: var(--accent-color);
+}
+
+.nature-breadcrumb span:last-child {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Hero Image */
+
+.nature-place-hero {
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 22px;
+    margin-bottom: 38px;
+    background: var(--card-bg);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.nature-place-hero img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.nature-place-hero:hover img {
+    transform: scale(1.035);
+}
+
+/* Main Content */
+
+.nature-place-content {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Category and Region */
+
+.nature-place-kicker {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    border-radius: 30px;
+    background: rgba(0, 150, 110, 0.10);
+    color: var(--accent-color);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Title */
+
+.nature-place-content h1 {
+    color: var(--text-primary);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+
+/* Location */
+
+.nature-place-location {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+/* Description */
+
+.nature-place-description {
+    padding: 25px 28px;
+    margin-bottom: 40px;
+    border-right: 4px solid var(--accent-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.nature-place-description p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 2.1;
+    margin: 0;
+}
+
+/* Features */
+
+.nature-place-features {
+    margin: 45px 0;
+}
+
+.nature-place-features h2 {
+    position: relative;
+    color: var(--text-primary);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 25px;
+    padding-right: 15px;
+}
+
+.nature-place-features h2::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 4px;
+    height: 27px;
+    border-radius: 5px;
+    background: var(--accent-color);
+}
+
+.nature-features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.nature-feature-item {
+    position: relative;
+    padding: 20px 48px 20px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.8;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.nature-feature-item::before {
+    content: "✓";
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 150, 110, 0.12);
+    color: var(--accent-color);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.nature-feature-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+}
+
+/* Golden Action Buttons */
+
+.nature-place-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.nature-place-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    padding: 15px 25px;
+    border: 1px solid #d5a63c;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e5bd63, #bd8b2e);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(189, 139, 46, 0.2);
+    transition: all 0.25s ease;
+}
+
+.nature-place-action-button:hover {
+    background: linear-gradient(135deg, #bd8b2e, #a77720);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(189, 139, 46, 0.3);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .nature-place-page {
+        width: 94%;
+        padding-top: 18px;
+    }
+
+    .nature-place-hero {
+        height: 320px;
+        border-radius: 16px;
+    }
+
+    .nature-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nature-place-description {
+        padding: 20px;
+    }
+
+    .nature-place-description p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nature-place-hero {
+        height: 230px;
+        border-radius: 13px;
+    }
+
+    .nature-breadcrumb {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .nature-place-content h1 {
+        font-size: 27px;
+    }
+
+    .nature-place-kicker {
+        font-size: 12px;
+    }
+
+    .nature-feature-item {
+        padding: 16px 45px 16px 14px;
+        font-size: 14px;
+    }
+
+    .nature-place-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nature-place-action-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

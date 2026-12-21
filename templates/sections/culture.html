@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}ثقافتنا وهويتنا | مصر في عيوننا{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/culture.css') }}?v=3">
+{% endblock %}
+
+{% block content %}
+<main class="culture-page">
+
+    <header class="culture-hero">
+        <span class="culture-eyebrow">روح مصر وتراثها</span>
+        <h1>ثقافتنا وهويتنا</h1>
+        <p>
+            اكتشف ملامح الهوية المصرية، وتعرّف على عاداتنا
+            وتقاليدنا وفنوننا وتراثنا الذي صنعته أجيال عبر التاريخ.
+        </p>
+    </header>
+
+    <section class="culture-section">
+
+        <div class="culture-heading">
+            <h2>اكتشف ثقافتنا</h2>
+            <p>رحلة بين جوانب الثقافة والهوية المصرية.</p>
+        </div>
+
+        <div class="culture-grid">
+
+            {% for section in sections %}
+            <a href="{{ url_for('culture_category', category_id=section.id) }}"
+               class="culture-card">
+
+                <div class="culture-card-icon">
+                    {{ section.icon }}
+                </div>
+
+                <div class="culture-card-content">
+                    <h3>{{ section.name }}</h3>
+                    <p>{{ section.description }}</p>
+                </div>
+
+                <span class="culture-card-arrow">←</span>
+
+            </a>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</main>
+{% endblock %}
